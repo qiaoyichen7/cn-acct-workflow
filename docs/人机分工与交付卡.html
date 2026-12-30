@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代账工作流 · 人机分工与交付卡</title>
+<style>
+  :root{
+    --ink:#1a1d23; --muted:#5c6470; --line:#e3e6eb; --bg:#f6f7f9; --card:#fff;
+    --red:#c0392b; --redbg:#fdf0ee; --green:#1e7d54; --greenbg:#eef7f1; --amber:#a16207; --amberbg:#fdf6e3;
+    --accent:#1f4e79;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;line-height:1.7;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:36px 22px 64px}
+  header{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+  h1{font-size:27px;margin:0 0 6px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:13.5px}
+  h2{font-size:19px;margin:38px 0 12px;padding-left:11px;border-left:5px solid var(--accent)}
+  .lead{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:20px 0}
+  .lead p{margin:6px 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .box h3{margin:0 0 8px;font-size:15.5px}
+  .box ul{margin:0;padding-left:20px}
+  .box li{margin:4px 0}
+  .box.red{border-left:5px solid var(--red);background:var(--redbg)}
+  .box.red h3{color:var(--red)}
+  .box.green{border-left:5px solid var(--green);background:var(--greenbg)}
+  .box.green h3{color:var(--green)}
+  .box.blue{border-left:5px solid var(--accent);background:#eef3f9}
+  .box.blue h3{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14px;margin:12px 0}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  th{background:#eef1f5;font-weight:600;font-size:13.5px}
+  tr:last-child td{border-bottom:none}
+  .stage{white-space:nowrap;font-weight:600}
+  .human{color:var(--red);font-weight:600}
+  .tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;margin-right:5px;border:1px solid}
+  .tag.ai{color:var(--green);border-color:#b7d8c5;background:#fff}
+  .tag.me{color:var(--red);border-color:#e7bdb5;background:#fff}
+  .callout{border:1px solid #e7bdb5;background:var(--redbg);border-left:6px solid var(--red);border-radius:8px;padding:14px 18px;margin:16px 0}
+  .callout strong{color:var(--red)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px}
+  pre{background:#1e2430;color:#e8edf4;padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.6}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px}
+  .kv dt{color:var(--muted)}
+  .ok{color:var(--green);font-weight:700}
+  .foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  .num{font-family:Consolas,monospace;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>代账工作流 · 人机分工与交付卡</h1>
+  <div class="sub">安装日期 2026-12-30（v12）　|　58 个 skill（27 自建 + 31 精选）　|　引擎 acct_core.py 50 个子命令　|　网页工作台 11 流程 / 60 预设　|　自检 85/85 · 预设 60/60 · 试跑 8/8 · 合成样例 F 10/10</div>
+</header>
+
+<div class="lead">
+  <p><strong>一句话说清分工：</strong>凡是<strong>算得出来的</strong>（平衡、试算、对账、税额、勾稽）交给引擎；凡是<strong>看得懂但要判断的</strong>（科目归类、摘要、异常解释）交给我；凡是<strong>要担责的</strong>（定性、过账、付款、申报、签章）只能由你或持证会计来。</p>
+  <p style="color:var(--red)"><strong>我不会替你做下面三类动作，也建议任何 agent 都不要做：</strong>把凭证正式写进账套、对外付钱、登录税局提交申报。我的输出止于"带依据的草稿 + 一份要你签字的清单"。</p>
+</div>
+
+<h2>一、八阶段：AI 做什么，你必须做什么</h2>
+<table>
+  <thead>
+    <tr><th style="width:116px">阶段</th><th>我 / 引擎负责</th><th style="width:40%">必须你本人做的（红字）</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="stage">01 归集</td>
+      <td>登记编号、按来源归档、比对清单找缺件、生成催票话术</td>
+      <td class="human">确认收到的都是原件/完整导出（不是截图或转述）；决定哪些缺口去催、由谁去催</td>
+    </tr>
+    <tr>
+      <td class="stage">02 抽取</td>
+      <td>票据/流水字段抽取、票号查重、税额复算、银行余额链连续性校验</td>
+      <td class="human">对模糊票面（手写、糊、遮挡）核对原件；确认币种与含税口径</td>
+    </tr>
+    <tr>
+      <td class="stage">03 制单</td>
+      <td>套 12 条规则出分录、标依据单据与置信度、引擎验借贷平衡（17 张 / 借贷各 575,204）</td>
+      <td class="human">逐张确认后<strong>过账</strong>；性质不明业务（老板个人卡、代垫、押金、往来）由你定性</td>
+    </tr>
+    <tr>
+      <td class="stage">04 对账</td>
+      <td>银行流水与账面双向匹配、列未达项、余额链检查（7/7 匹配）</td>
+      <td class="human">判断未达项是"未入账"还是"在途"；决定是否补记</td>
+    </tr>
+    <tr>
+      <td class="stage">05 结转</td>
+      <td>加权平均成本、工资/折旧/税费计提、损益结平（8 张结转凭证）</td>
+      <td class="human">确认计提参数（工资口径、折旧年限残值、附加税减免资格）</td>
+    </tr>
+    <tr>
+      <td class="stage">06 出表</td>
+      <td>科目余额表、利润表、资产负债表、六条勾稽全绿（6/6）</td>
+      <td class="human">签字盖章、对外报送；报表数字的解释口径由你定</td>
+    </tr>
+    <tr>
+      <td class="stage">07 税费</td>
+      <td>增值税/附加税测算（1,200 + 72）、三方核对（票↔账↔申报表）、只出测算表</td>
+      <td class="human"><strong>电子税务局实名登录、验证码/扫脸、最终提交、缴款</strong>；红冲、更正申报</td>
+    </tr>
+    <tr>
+      <td class="stage">08 复核</td>
+      <td>错因六分类、准确率统计、质检报告、风险与下月待办</td>
+      <td class="human">签字放行；决定哪些修正要固化回规则库</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>三条铁律（违反任何一条，这套东西就不该上线）：</strong><br>
+  ① 首月真实业务 <strong>100% 人工复核</strong>，跑顺后再谈比例；<br>
+  ② 任何写入（过账 / 批量导入 / 红冲 / 申报）之前先过 <code>cn-acct-gate</code> 闸门，缺执行身份、缺复核人、缺授权一律只出草稿；<br>
+  ③ 客户实名数据不出境、不去实名 API；发出去前先脱敏。
+</div>
+
+<h2>二、全流程里"只能你做"的 9 类动作</h2>
+<table>
+  <thead><tr><th style="width:130px">类别</th><th>具体要你做的事</th></tr></thead>
+  <tbody>
+    <tr><td class="stage">授权与身份</td><td>确认纳税人身份、征收方式（查账/核定）、申报周期（月/季）、是否享受小微/小规模优惠</td></tr>
+    <tr><td class="stage">资料真实性</td><td>确认票据、流水、工资表是完整原件；缺口由你向客户催补</td></tr>
+    <tr><td class="stage">业务实质</td><td>老板个人卡收付、代垫款、押金、往来款等，AI 不得替你定性</td></tr>
+    <tr><td class="stage">过账 / 入账</td><td>把凭证草稿正式写入账套（SaaS 或财务软件）——由你或持证会计点"过账"</td></tr>
+    <tr><td class="stage">付款 / 报销</td><td>对外付款、报销打款：核对收款账户后执行；AI 只出清单</td></tr>
+    <tr><td class="stage">纳税申报</td><td>税局实名登录、验证码、最终提交、缴款——必须本人操作</td></tr>
+    <tr><td class="stage">红冲 / 更正</td><td>发票红冲、凭证更正、往期申报更正，由你判断并留痕</td></tr>
+    <tr><td class="stage">签章与报送</td><td>报表、申报表、鉴证底稿的签字盖章由持证人员承担法律责任</td></tr>
+    <tr><td class="stage">数据合规</td><td>客户实名数据外发前的授权与脱敏，由你决定</td></tr>
+  </tbody>
+</table>
+
+<h2>三、我会在什么时候把东西"交给你"</h2>
+<div class="two">
+  <div class="box green">
+    <h3>交给你的 4 个时刻</h3>
+    <ul>
+      <li><strong>03 之后</strong>：凭证草稿 + 每张的依据与置信度 —— 你过目、过账</li>
+      <li><strong>04 之后</strong>：对账结果 + 未达项清单 —— 你判断性质</li>
+      <li><strong>06 之后</strong>：三表 + 勾稽结论 —— 你签字</li>
+      <li><strong>07 之后</strong>：税费测算表（只算不报）—— 你去税局比对、提交、缴款</li>
+    </ul>
+  </div>
+  <div class="box red">
+    <h3>我拿到数据后，先问你 3 件事</h3>
+    <ul>
+      <li>客户是谁、哪个期间、小规模还是一般纳税人、按月还是按季申报？</li>
+      <li>资料齐不齐（发票 / 回单 / 流水 / 工资表 / 期初余额 / 上期报表）？</li>
+      <li>有没有性质不明、需要你拍板的业务？</li>
+    </ul>
+  </div>
+</div>
+
+<h2>四、安装自检与试跑结果</h2>
+<dl class="kv">
+  <dt>环境</dt><dd>Python 3.13.14，引擎仅用标准库，不联网、不装包</dd>
+  <dt>技能</dt><dd>27 个自建（cn-acct-*）+ 31 个外部精选，共 58 个，frontmatter 全部合法</dd>
+  <dt>自检</dt><dd><span class="ok">85/85 通过</span>（原 68 项 + E 网页 3 项 + analysis 单期 1 项 + F 公开资料合成样例 10 项 + E 网页 v10/v11/v12 各 1 项；<code>accounting/install_report.json</code>）</dd>
+  <dt>整链试跑</dt><dd><span class="ok">8/8 阶段通过</span>：17 张凭证借贷各 575,204；对账 7/7；期末 398,920 平；勾稽 6/6；增值税 1,200 + 附加 72（<code>runs/2026-11_试跑_禾木商贸/</code>）</dd>
+  <dt>参考解</dt><dd><code>runs/2026-11_禾木商贸_参考解/</code>，manifest 8/8</dd>
+  <dt>支线演示</dt><dd><span class="ok">extras 44/44</span>：清洗/合并/费用/发票/订单/账龄/工资/分析/现金流/固定资产/进销存/同业对标/红旗筛查 + v4 的 23–30 + v5 的本地 OCR/协作队列/客户规则/批量总控 + v6 的四流合一/日清/期末结转/个税/抽查/税负/FAQ/Beancount + v7 的税务体检/三围四肢/体系诊断/预算/资金/内控/股权/建议书/尽调 + v8 的标准成本差异/指标趋势，共 44 组产物（<code>runs/2026-11_禾木商贸_支线演示/</code>）</dd>
+  <dt>同业基准</dt><dd>A股 2007–2025（94,949 公司-年进入分位）+ 小巨人 2013–2025（18,993 家）→ 22 个指标分行业分年度分位；对标演示 <code>runs/2026-11_同业对标演示/</code></dd>
+  <dt>合成样例</dt><dd><span class="ok">F 组 10/10</span>：澄川商贸（小规模）11 月凭证/试算/勾稽/增值税1%减半/存货/工资 6 项 + 12 月凭证试算/Q4所得税小微5%/四流/月结看板 4 项；并含禾木制造（一般纳税人）所得税 25% 非小微与增值税销项−进项对照（<code>inbox/2026-11_澄川商贸_公开资料合成样例/</code>、<code>inbox/2026-11_禾木制造_一般纳税人对照样例/</code>）</dd>
+</dl>
+
+<h2>六、支线场景：引擎做什么，你必须做什么</h2>
+<p>八阶段是"这户的账做完没"；支线是"客户发来的某张表能不能直接用"。支线产物统一编号 10–53，不占核心八阶段。</p>
+<table>
+  <thead><tr><th>场景</th><th>引擎自动做（可复算）</th><th>只能你做 / 必须复核</th></tr></thead>
+  <tbody>
+    <tr><td>01 清洗 / 02 合并</td><td>日期金额规范化、映射替换、查重、金额守恒、来源文件与行号留痕</td><td>映射表里没有的名称定性；"重复"是否真重复；缺列怎么办</td></tr>
+    <tr><td>03 费用报销</td><td>部门/类型汇总、预算执行、重复/缺票/未审批/驳回/超预算清单</td><td>疑似重复删哪条；无票报销能不能税前扣；超预算是否追加；审批与付款</td></tr>
+    <tr><td>09/11 发票与进销项</td><td>台账、票号查重、价税合计与税率复算、红字作废单列、税号与档案比对、跨期与未勾选清单、应交增值税估算</td><td>未勾选/跨期归属判断；留抵不等于不用申报；<b>勾选、申报、缴款只能本人</b></td></tr>
+    <tr><td>06 订单三表</td><td>按订单号核订单/开票/回款：未开票、超开票、未回款、超回款、无订单</td><td>预收、串户、漏单的定性；催收</td></tr>
+    <tr><td>07/08 账龄与排期</td><td>按到期日算逾期、30/60/90 分桶、按到期排序、按可用资金标缺口</td><td>账期口径（--terms）；坏账估计；先付谁后付谁；<b>付款操作</b></td></tr>
+    <tr><td>14 工资社保个税</td><td>按员工编号三表对齐、实发重算、基数与比例校验、两表金额比对、简易个税测算</td><td>社保比例/基数上下限参数；未参保/离职未停保核实；<b>发薪、申报、缴款</b></td></tr>
+    <tr><td>16/17/19/20 经营分析</td><td>环比同比预算对比、毛利率/费用率、阈值发现、老板摘要草稿、13 周现金流三情景</td><td>回款计划与费用口径；阈值信号定性；对外口径与<b>报告签发</b></td></tr>
+    <tr><td>12/13 资产与存货</td><td>折旧重算（新增不提/处置照提/不得超提）、加权平均理论期末 vs 账面 vs 盘点、负库存</td><td>折旧年限/残值率/计价方法；盘盈盘亏的账务处理</td></tr>
+    <tr><td>v4 银行流水 <code>bank</code></td><td>逐笔按关键词归类（23 组规则）、一借一贷凭证草稿、余额不连续/疑似公转私/大额现金/疑似重复/分类待确认清单</td><td>"待确认"那 10%–20% 问客户；公转私用途（借款/报销/分红）；大额现金真实性；<b>过账、付款</b></td></tr>
+    <tr><td>v4 数电票 <code>einvoice</code></td><td>XML/OFD 本地解析（零联网）、重复票号/重复下载/勾稽不符/抬头税号/跨期异常、直接生成可喂 <code>invoice</code> 的台账</td><td>扫描件/PDF 需本地 OCR 后人工核对；销项还是进项的判断；<b>勾选确认</b></td></tr>
+    <tr><td>v4 发票付款 <code>invoicepay</code></td><td>合同号→发票号→供应商+金额逐级匹配；一票多付/一付多票（组合唯一才落）、部分付款、预付未开票</td><td>组合不唯一或金额差在容差内的候选由人对着付款备注定；<b>核销、冲账</b></td></tr>
+    <tr><td>v4 所得税 <code>cit</code></td><td>利润总额 ± 招待/广宣/福利/研发加计/自定义调整 → 应税所得 → 税额 → 减免 → 应补退；小微超限拦截</td><td>调整项是否成立（捐赠/罚款/准备金/不征税收入等）；小微条件人数与资产；<b>汇算申报与缴款</b></td></tr>
+    <tr><td>v4 月结看板 <code>closecheck</code></td><td>任务/责任人/状态/证据/差异/处理状态风险分级；<code>can_close</code> 只在高风险为 0 时为真</td><td>证据算不算数（"补了/问了"不算）；差异处理是否完成；<b>关账动作</b></td></tr>
+    <tr><td>v4 归档/日历/交付 <code>archive · deadline · deliver</code></td><td>只读扫描附件→拟归档清单（<code>{期间}-{凭证号}-{类型}-{对方}</code>）+ 缺附件 + 无法关联；<code>--apply</code> 只复制副本；申报日历（期限/依据/周末顺延）；四组交付包 + SHA256 清单</td><td>归档方案先看再 apply；原件永不移动删除；社保/公积金/残保金以当地为准；<b>申报与签收</b></td></tr>
+    <tr><td>v5 本地 OCR <code>ocr</code></td><td>PDF 文本层优先；扫描页/照片走本地 RapidOCR（ONNX，零联网）；出 31_OCR 明细/发票候选/文本/校验，候选一律标"需人工核对"</td><td>逐张对原图核对发票号/日期/价税合计；金额勾稽"不一致"一律回原图；<b>OCR 结果不能直接入账</b></td></tr>
+    <tr><td>v5 协作队列 <code>queue</code></td><td>扫全 run 异常表 → Q001… 任务（高→低）+ 分给 客户/客户或会计/内部 + 建议问法；五态状态机跨轮承接</td><td>发不发、问谁、怎么措辞；"已解决"必须写处理结果；群聊不发含证件号原图</td></tr>
+    <tr><td>v5 客户规则 <code>learn</code></td><td>人工修订表 vs 原分类表 → 学"对方/摘要→分类+借贷"；默认待确认，<code>--approve</code> 才启用；冲突不启用；<code>bank --rules</code> 命中记"客户规则 R00x"</td><td>规则会不会过宽（如"对方=张三"）；要不要启用；商业模式是否本就如此</td></tr>
+    <tr><td>v5 批量总控 <code>batch</code></td><td>多客户：8 阶段/可关账/必交缺/未关闭 → 未启动/有阻塞/待关账/进行中/可交付 + 下一步；按 A/B/C 分层</td><td>谁先做、谁去补件；不自动派活、不自动发消息</td></tr>
+    <tr><td>v5 日志链 + MCP</td><td><code>journal.py verify</code> 查哈希链篡改；<code>acct_mcp.py</code> 把 39 个命令暴露给任意 Agent：默认拦写动作（<code>learn</code>/<code>--apply</code>/<code>--update</code>），每次调用记审计链</td><td>是否放行写动作（<code>ACCT_MCP_ALLOW_WRITE=1</code>）；外部 Agent 只能看结果，不能替你过账/申报/付款</td></tr>
+    <tr><td>v6 四流合一 <code>flow</code></td><td>合同/发票/收付款/凭证逐合同对齐：合同额、已开票、已收付、凭证数、四流状态、缺口说明、风险等级；异常表带原始行号</td><td>框架合同分批开票、代收代付、合同主体与开票主体不一致等定性；<b>合同真伪与履约</b></td></tr>
+    <tr><td>v6 日清看板 <code>daily</code></td><td>按日汇总收付笔数金额、开票/收票、凭证数；"有流水无凭证"进异常表；出 csv + md</td><td>当天未入账是否正常（周结/月结）；待确认分类那几笔；<b>是否补记</b></td></tr>
+    <tr><td>v6 期末结转 <code>closing</code></td><td>按利润表生成收入/费用→本年利润的结转凭证草稿（记-结转-001…），<code>--cit</code> 可加计提所得税；已计提过再传会告警</td><td>结转前是否还有未入账事项；所得税计提金额是否与 <code>cit</code> 一致；<b>过账</b></td></tr>
+    <tr><td>v6 个税累计预扣 <code>iit</code></td><td>累计所得 → 七级预扣率 → 累计应预扣 → 本月应预扣；<code>--months</code> 补减除费用；<code>--bonus</code> 年终奖单独计税</td><td>收入/专项扣除/专项附加是否完整；年终奖"单独计税还是并入综合所得"要人算；<b>申报缴款</b></td></tr>
+    <tr><td>v6 凭证抽查 <code>sample</code></td><td>大额必抽 + 固定种子随机（可复现）；出抽查清单 + 空白抽查记录表（6 项核查栏留空）</td><td>抽样比例与阈值；核查结论（附件/审批/科目/金额）；<b>复核人签字</b></td></tr>
+    <tr><td>v6 税负率 <code>taxburden</code></td><td>增值税/所得税/综合税负率 + 参考区间预警（正常/偏低/偏高/无法计算）；阈值可调</td><td>税负率低不等于有问题（留抵、亏损、优惠）；行业差异要人看；<b>不能当申报结论</b></td></tr>
+    <tr><td>v6 客户 FAQ <code>faq</code></td><td>25 条代账常问：关键词命中 → 答复 + 依据 + 注意 + 固定免责；未命中不编、转人工；<code>--list</code> 出清单</td><td>政策时效（以最新公告为准）；客户个案是否适用；<b>对外发送前由人确认</b></td></tr>
+    <tr><td>v6 Beancount 导出 <code>bean</code></td><td>凭证 → <code>.bean</code>（按凭证号一笔、多条 posting、科目映射、借贷不平报 <code>E_UNBAL</code>），供 Fava / BeanDesk 复核</td><td>科目映射是否合适；只作独立复核，<b>不回写账套</b></td></tr>
+    <tr><td>v7 税务体检 <code>taxcheck</code></td><td>14 项配比/弹性指标 + 行业税负参考（所得税贡献率按收入口径）+ 每项检查方向；出 csv + md</td><td>指标异常不等于有问题；行业参考值口径旧；<b>不做筹划结论、不出申报数</b></td></tr>
+    <tr><td>v7 财务体检 <code>vital</code></td><td>三围（收入/毛利率/净利率）+ 四肢（现金/负债/周转/成长）+ 杜邦拆解 + EBIT/EBITDA + 保本收入与安全边际；出 csv + 一页 md</td><td>行业差异与一次性因素；固投口径；<b>是否据此调整经营</b></td></tr>
+    <tr><td>v7 体系诊断 <code>diag</code></td><td>30 题问卷 → 五维度得分率/评级 → 短板题 + 推荐服务包（对到具体命令）</td><td>客户自答的真实性；访谈补充；<b>诊断向服务包报价由人定</b></td></tr>
+    <tr><td>v7 预算差异 <code>budget</code></td><td>预算 vs 实际 + 执行率 + 超 110% 标超支 + 量价分解（可加总）；可生成 6 个部门预算模板</td><td>预算本身是否合理；量价之外的结构/结构因素；<b>调整预算的审批</b></td></tr>
+    <tr><td>v7 资金计划 <code>fund</code></td><td>12 个月期初/流入/流出/期末 + 安全线缺口 + 4 周付款预测（超授权标"需上级审批"）</td><td>回款概率与账期取舍；先付谁后付谁；<b>融资与股东垫款决策</b></td></tr>
+    <tr><td>v7 内控体检 <code>ic</code></td><td>7 组不相容职务冲突逐人判 + 风险矩阵（可能性×后果，高≥15）+ 整改建议</td><td>小公司一人多岗的现实约束；控制成本；<b>制度发布与授权表签字</b></td></tr>
+    <tr><td>v7 股权并表 <code>equity</code></td><td>持股比例线（67/51/34/30/20/10/5/3/1%）+ 控制权/权益法/成本法四档 + 债资比 2:1 + 5 年实缴提示</td><td>章程与协议里的特殊安排；实质控制权；<b>架构调整与工商变更</b></td></tr>
+    <tr><td>v7 管理建议书 <code>advice</code></td><td>汇总前序体检 JSON → 7 大类建议 + P0/P1/P2 + 数据证据 + 责任方 + 老板一页摘要（含"不建议做的事"）</td><td>取舍与措辞（说老板听得懂的话）；<b>对外发送与承诺</b></td></tr>
+    <tr><td>v7 尽调清单 <code>due</code></td><td>财务 28 项 / 法律 30 项清单（可出模板）+ 已收核对 → 缺口与必交完整率</td><td>资料真实性与访谈；<b>尽调结论</b></td></tr>
+    <tr><td>v8 标准成本差异 <code>cost</code></td><td>标准成本卡 → 逐项量差/价差/总差异 → 按产品汇总 + 归因（用量/价格/工时/费用率）+ 动作建议；可出空白卡</td><td>标准用量与标准价是否合理；归因是方向不是结论；<b>降本措施拍板</b></td></tr>
+    <tr><td>v8 指标趋势 <code>trend</code></td><td>43/44/47 校验 JSON（或长表 CSV）→ 每指标序列/均值/最新环比/趋势/首次异常期，出 csv + md</td><td>指标方向的好坏（现金月数降是恶化）；口径变更要剔除；<b>据此下的经营动作</b></td></tr>
+    <tr><td>v7 命令增强（v8）</td><td><code>fund --actual</code> 计划 vs 实际滚动；<code>equity --founded</code> 实缴倒计时（5 年 / 2032-06-30）；<code>ic --handbook</code> 26 流程 12 循环目录+责任矩阵；<code>diag --html</code> 客户自填网页（页面不算分）；<code>due --scene</code> 并购/融资/稽查/股转</td><td>实际数完整性；期限与章程约定；模板需客户确认；<b>网页收集的数据由人保管、不外传</b></td></tr>
+  </tbody>
+</table>
+<p class="note">所有支线产物都是"表 + 异常 + 校验"，异常只提示不替代判断；每条都带原始行号，可回查源表第几行。</p>
+
+<h2>五、你自己想重跑时，三条命令</h2>
+<pre># 1) 自检安装是否还完好
+python accounting/verify_install.py
+
+# 2) 把新数据开成一条流水线（数据放 accounting/inbox 或任意目录）
+python accounting/new_run.py --client "某某公司" --period 2026-11 ^
+    --entity small --tax-period quarter --data accounting/inbox
+
+# 3) 看走到哪了、下一关要你做什么
+python accounting/run_status.py "accounting/runs/2026-11_某某公司"
+
+# 4) 看 44 组支线命令的输出长什么样（10–53，含 v4 的 23–30、v5 的 31–34、v6 的 35–42、v7 的 43–51、v8 的 52–53）
+python accounting/build_extras_demo.py
+
+# 5) v4 收尾三连：关账门 → 申报日历 → 交付包
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py closecheck --checklist inbox/月结清单.csv --records inbox/月结记录.csv --out runs/2026-11_某客户/27_closecheck
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py deadline --period 2026-12 --entity small --kind quarterly --out runs/2026-11_某客户/29_deadline
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py deliver --run runs/2026-11_某客户 --client 客户全称 --period 2026-11
+
+# 6) v5 运营链：OCR → 协作队列 → 客户规则 → 批量看板 → 验日志 → MCP
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py ocr inbox/扫描件 --out runs/2026-11_某客户/31_ocr
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py queue --run runs/2026-11_某客户 --client 客户全称 --period 2026-11 --out runs/2026-11_某客户/32_queue
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py learn --base runs/2026-11_某客户/23_bank/23_银行流水分类.csv --corrected inbox/银行流水分类_人工修订.csv --out runs/2026-11_某客户/33_learn
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py batch --clients inbox/批量客户.csv --base . --out runs/批量看板
+python accounting/journal.py verify runs/2026-11_某客户
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_mcp.py --selftest
+
+# 7) v6 业务链：四流合一 → 日清 → 期末结转 → 个税 → 抽查 → 税负 → FAQ → Beancount
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py flow --contracts inbox/合同台账.csv --invoices inbox/发票台账.csv --payments inbox/付款流水.csv --vouchers runs/2026-11_某客户/03_voucher/03_凭证.csv --out runs/2026-11_某客户/35_flow
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py daily --bank inbox/银行流水.csv --invoices inbox/发票台账.csv --vouchers runs/2026-11_某客户/03_voucher/03_凭证.csv --entity 客户全称 --period 2026-11 --out runs/2026-11_某客户/36_daily
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py closing --pl runs/2026-11_某客户/06_report/06_利润表.csv --period 2026-11 --cit 0 --out runs/2026-11_某客户/37_closing
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py iit --input inbox/个税累计.csv --bonus inbox/年终奖.csv --months 11 --out runs/2026-11_某客户/38_iit
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py sample --vouchers runs/2026-11_某客户/03_voucher/03_凭证.csv --size 10 --out runs/2026-11_某客户/39_sample
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py taxburden --pl runs/2026-11_某客户/06_report/06_利润表.csv --vat-json runs/2026-11_某客户/07_tax/07_增值税测算.json --out runs/2026-11_某客户/40_taxburden
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py faq --question "小规模每月多少免税" --out runs/2026-11_某客户/41_faq
+python ~/.workbuddy/skills/cn-acct-workflow/scripts/acct_core.py bean --vouchers runs/2026-11_某客户/03_voucher/03_凭证.csv --out runs/2026-11_某客户/42_bean</pre>
+
+<h2>七、v4 之后"仍然只能你做"的四件事</h2>
+<div class="two">
+  <div class="box red">
+    <h3>算法给不了你的</h3>
+    <ul>
+      <li><strong>证据算不算数</strong>：<code>closecheck</code> 只能查"证据栏空不空"，内容真假要你看（"补了、问了"不算证据）。</li>
+      <li><strong>候选里选哪个</strong>：<code>invoicepay</code> 只认唯一组合；两个以上组合时它只列候选，由你对着付款备注定。</li>
+      <li><strong>业务性质</strong>：公转私是借款、报销还是分红；预付款还是暂估；分类待确认的那几笔。</li>
+      <li><strong>税会差异判断</strong>：<code>cit</code> 只算常见调整项，捐赠/罚款/准备金/不征税收入要你补或人工判断。</li>
+    </ul>
+  </div>
+  <div class="box green">
+    <h3>v4 新加的三道闸</h3>
+    <ul>
+      <li><strong>关账门</strong>：<code>can_close=False</code> 时明确说"不可关账"并列出还差哪几项、找谁要。</li>
+      <li><strong>归档只动副本</strong>：<code>--apply</code> 也只 <code>copy2</code>，原件数不变；先看清单再执行。</li>
+      <li><strong>交付包留痕</strong>：必交缺 0、每文件 SHA256、交付清单含"待补/人工确认/签收/声明"五段。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>八、v5 新加：运营层四件事 + 接入（2026-12-30）</h2>
+<div class="two">
+  <div class="box green">
+    <h3>对标中美实践补的</h3>
+    <ul>
+      <li><strong>入口 OCR</strong>：扫描件/照片不再靠手敲——本地 RapidOCR 认字（0.98 置信度实测），出候选但每行标"需人工核对"。</li>
+      <li><strong>协作队列</strong>：52 条散落在各异常表的异常 → 一张 32_协作队列 + 一份可直接发群的客户问询单；五态跟踪，关闭必须写结果。</li>
+      <li><strong>客户规则</strong>：改过的 2 行 → 2 条规则，下月 <code>bank</code> 直接命中；默认待确认，<code>--approve</code> 才生效。</li>
+      <li><strong>批量总控</strong>：一个会计管多户，一屏看谁可交付、谁卡关账、谁没开工（按 A/B/C 分层）。</li>
+    </ul>
+  </div>
+  <div class="box red">
+    <h3>接进来的与只借设计的</h3>
+    <ul>
+      <li><strong>装了</strong>：PyMuPDF 1.24.14 + RapidOCR 1.2.3（ONNX，本地，零联网）。</li>
+      <li><strong>接了</strong>：MCP 服务端 <code>acct_mcp.py</code>（39 个命令、2 工具、5 资源、默认拦写、审计哈希链）；日志哈希链（借鉴 Accounting-Ops）。</li>
+      <li><strong>只借设计</strong>：Accounting-Ops / boki / openaccountants / Ekwo / Cynco / TaxHacker / ClawKeeper 等——数据不出机、口径要中国代账、结果要被 <code>checks</code> 重算，三条任一不过就不装（详见 <code>开源接入与适配层_2026-12.md</code>）。</li>
+      <li><strong>不学</strong>：一键报税/自动缴款、高置信自动过账、客户画像营销。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>九、v6 新加：把每天真会用的动作补成命令 + 接上开源生态（2026-12-30）</h2>
+<div class="two">
+  <div class="box green">
+    <h3>补上的 8 个动作（35–42）+ 表格 OCR</h3>
+    <ul>
+      <li><strong>四流合一 / 日清</strong>：合同、发票、回款、凭证逐合同对齐（<code>flow</code>），每天收付/开票/入账一屏看（<code>daily</code>）——缺哪一单、缺多少钱直接列出来。</li>
+      <li><strong>期末结转 / 个税</strong>：按利润表自动出损益结转凭证草稿（<code>closing</code>，可加计提所得税）；工资累计预扣与年终奖单独计税复算（<code>iit</code>）。</li>
+      <li><strong>抽查 / 税负</strong>：大额必抽 + 固定种子随机抽（<code>sample</code>，可复现）；增值税/所得税/综合税负率预警（<code>taxburden</code>）。</li>
+      <li><strong>客户 FAQ / Beancount</strong>：17 条常问带依据与免责（<code>faq</code>）；凭证导出 <code>.bean</code> 给 Fava / BeanDesk 独立复核（<code>bean</code>）；<code>ocr --table</code> 把扫描表格重建为 CSV。</li>
+    </ul>
+  </div>
+  <div class="box red">
+    <h3>仍然只能你做的</h3>
+    <ul>
+      <li><strong>定性</strong>：四流缺口里的框架合同分批开票、代收代付；日清里"当天没入账"是否正常；个税年终奖单独计税还是并入综合所得。</li>
+      <li><strong>判断</strong>：税负率低不等于有问题（留抵、亏损、优惠）；FAQ 政策时效与客户个案是否适用。</li>
+      <li><strong>签字</strong>：结转凭证过账、抽查记录表结论与复核人签字、申报缴款——引擎只出草稿与清单。</li>
+      <li><strong>边界</strong>：<code>bean</code> 只导出供外部复核不回写账套；<code>faq</code> 未命中不编答案；外部开源项目仍按"入口算子能装就装、协议能接就接、其余只借设计"（<code>开源接入与适配层_2026-12.md</code> 第八节）。</li>
+    </ul>
+  </div>
+</div>
+
+
+<h2>十、v7 新加：从"账表税"扩到"经营财务"——齐昊体系落地（2026-12-30）</h2>
+<div class="two">
+  <div class="box green">
+    <h3>新增 9 个增值服务命令（43–51）</h3>
+    <ul>
+      <li><strong>体检类</strong>：<code>taxcheck</code> 税务体检（14 项指标 + 行业预警）、<code>vital</code> 三围四肢 + 杜邦 + 保本、<code>ic</code> 内控冲突与风险矩阵、<code>equity</code> 股权比例线与并表判断。</li>
+      <li><strong>计划类</strong>：<code>fund</code> 12 个月资金计划 + 4 周付款 + 缺口、<code>budget</code> 预算差异与量价分解、<code>due</code> 尽调清单与缺口。</li>
+      <li><strong>结论类</strong>：<code>diag</code> 30 题体系诊断 → 服务包、<code>advice</code> 管理建议书（7 大类 + P0/P1/P2 + 看板摘要）。</li>
+      <li><strong>来源</strong>：把 <code>E:/齐昊财务</code> 543 个文档（538 万字）读完后的对齐结果——只取指标公式、阈值与结构，不复制课件原文；FAQ 补到 25 条（招待费 60%/5‰、广宣 15%、福利 14%、年终奖临界点、债资比 2:1、三流一致、5 年实缴、研发加计 100%）。</li>
+    </ul>
+  </div>
+  <div class="box red">
+    <h3>这几件事引擎不做、也不该由它做</h3>
+    <ul>
+      <li><strong>不筹划</strong>：不输出"怎么少交税"的方案；"拆分收入/拆主体、A-B 账、买票冲成本、税收洼地核定"写死在建议书"不建议做的事"里。</li>
+      <li><strong>不鉴证</strong>：税务体检只是指标提示，行业参考值口径是 2018–2019 课程资料，必带 <code>W_REF</code> 提醒。</li>
+      <li><strong>不代签</strong>：诊断评级、内控整改、股权架构调整、资金调度都必须由负责人确认后执行。</li>
+      <li><strong>不越界</strong>：代账资质范围内的活做深做透；审计/评估/税务鉴证/法律意见转介给有资质机构。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>十一、v8 新加：让体检能连看、能滚动、能落地（2026-12-30）</h2>
+<div class="two">
+  <div class="box green">
+    <h3>2 个新命令 + 5 个 v7 增强（52–53）</h3>
+    <ul>
+      <li><strong><code>cost</code> 52</strong>：标准成本卡 → 量差 + 价差 = 总差异；按产品汇总；归因到"用量/价格/工时/费用率"并给动作建议（成本九把刀）。</li>
+      <li><strong><code>trend</code> 53</strong>：把多期 43/44/47 校验 JSON 或长表 CSV 串起来 → 序列、均值、最新环比、趋势、首次异常期。</li>
+      <li><strong><code>fund --actual</code></strong>：已实际月份用实际数，其余沿用计划 → 滚动期末与新的断档月。</li>
+      <li><strong><code>equity --founded/--asof</code></strong>：实缴倒计时（新公司 5 年、存量 2032-06-30），给每位股东算剩余月数与月均需缴。</li>
+      <li><strong><code>ic --handbook</code></strong>：内控手册目录（26 流程 / 12 循环）+ 责任矩阵，只出目录不抄原文。</li>
+      <li><strong><code>diag --html</code></strong>：单文件客户自填网页（30 题×是/部分/否），导出 CSV 后交回引擎算分——页面不算分。</li>
+      <li><strong><code>due --scene</code></strong>：并购 +8 / 融资 +6 / 稽查 +7 / 股转 +6 项，并入同一张缺口表。</li>
+    </ul>
+  </div>
+  <div class="box red">
+    <h3>边界不变</h3>
+    <ul>
+      <li><strong>趋势不是结论</strong>：<code>trend</code> 只描述走向，好坏要按指标方向判断（现金月数、毛利率下降是恶化，收入上升是改善）。</li>
+      <li><strong>成本归因是方向</strong>：量差/价差归到"用量/价格/工时/费用率"是提示，采不采由生产/采购负责人定。</li>
+      <li><strong>倒计时不给方案</strong>：<code>equity</code> 只算期限与金额，不提供减资/转让/延期的"操作建议"，需律师与登记机关确认。</li>
+      <li><strong>网页不上传</strong>：<code>diag --html</code> 是本机单文件，答案只落在本机下载的 CSV 里；不进外部模型、不上传网盘。</li>
+      <li><strong>仍不碰</strong>：申报、缴款、签字、过账；所有输出待持证人员复核。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>十二、v9 新加 + v10/v11/v12 增补：整条流程拆成 11 页，员工打开自己那页照着做（2026-12-30）</h2>
+<div class="two">
+  <div class="box green">
+    <h3>11 个流程页 + 1 个总览页</h3>
+    <ul>
+      <li><strong>01 归集与清洗</strong>（A 票据与资金岗）：clean · merge · ocr</li>
+      <li><strong>02 银行与资金</strong>（A）：bank · recon · cashflow · fund · fund --actual</li>
+      <li><strong>03 发票与往来</strong>（B 往来与发票岗）：invoice · einvoice · invoicepay · order · aging · expense · flow</li>
+      <li><strong>04 制单与结转</strong>（C 记账与薪酬岗）：balance · trial · daily · fixedasset · inventory · closing</li>
+      <li><strong>05 薪酬与个税</strong>（C）：payroll · iit</li>
+      <li><strong>06 出表与质检</strong>（D 报表复核岗）：checks · closecheck · sample · screen</li>
+      <li><strong>07 税务</strong>（E 税务岗）：vat · cit · taxburden · taxcheck · deadline</li>
+      <li><strong>08 经营分析</strong>（F 经营分析岗）：analysis · vital · budget · cost · trend · bench · advice</li>
+      <li><strong>09 诊断·内控·股权·尽调</strong>（G 合规与交付岗）：diag · ic · equity · due</li>
+      <li><strong>10 归档与交付</strong>（G）：archive · deliver · manifest · bean</li>
+      <li><strong>11 运营总控</strong>（H 主管兼）：queue · learn · batch · faq</li>
+      <li><strong>v12 员工易用性续（同日）</strong>：征期/月末倒计时（≤3 天标红）；本批次进度板 11 格一屏看完一户走到哪；上游硬错误跨页提醒（只提醒不拦截）；「复制交接消息」发微信群、「复制今日简报」发主管；Ctrl+K 支持口语（报税/发工资/对不上）；定性快捷短语（是问题/不是问题/待补件，依据仍自己写）；首次使用引导条。</li>
+      <li><strong>v11 员工易用性续（同日）</strong>：异常逐条写定性（进交接单与复制内容）、最近 5 次运行一键回填参数、必填缺失红框定位、首页「今天先做什么」按征期/月末/日常给链接并按岗位过滤。</li>
+      <li><strong>v10 员工易用性（同日）</strong>：首页「我的工作台」按岗位只列你的流程 + 步骤/验收进度 + 最近运行 + 下一步建议；每页吸顶子导航 + 步骤可勾选；运行台记住上次预设、异常可「复制异常清单」；<code>Ctrl+K</code> 命令面板；<code>index.html?role=E</code> 岗位直达；本机记录可一键清空（不动产物）。</li>
+    </ul>
+    <p>每页固定 8 段：问题/输入产出 → 人机分工（蓝人 / 绿 Agent / 紫一起）→ 按步做（谁做/过关标准/常见坑）→ <strong>运行台</strong>（60 个预设、表单、产物目录）→ 异常处理表 → 交接卡 → 红线 → 验收清单。</p>
+  </div>
+  <div class="box blue">
+    <h3>怎么开、谁来点、边界在哪</h3>
+    <ul>
+      <li><strong>启动</strong>：双击 <code>accounting/acct_web.bat</code> 或 <code>python accounting/acct_web.py --open</code>，浏览器开 <code>http://127.0.0.1:8765/</code>（只本机、不联网）。</li>
+      <li><strong>入口</strong>：<code>accounting/web/index.html</code>（总览）；流程页 <code>flow-01-intake.html</code> … <code>flow-11-ops.html</code>。</li>
+      <li><strong>谁点</strong>：员工点「▶ 运行并生成产物」= 调 <code>acct_core.py</code>；也可以点「⧉ 复制给 Agent 的指令」把同一件事交给 Agent。网页只转发、展示，<strong>不算任何数</strong>。</li>
+      <li><strong>交接单</strong>：每页顶部「🖨 交接单」→ 预览一张 A4（最近一次运行结果 + 验收清单 ☑/☐ + 下一流程与交接文件 + 经办/复核/日期签字栏）→ 打印或存 PDF；打印只出这一页。</li>
+      <li><strong>验证</strong>：<code>python accounting/acct_web.py --selftest</code> → 60/60 预设通过；<code>build_web.py</code> 重建 12 页。</li>
+      <li><strong>边界</strong>：路径必须落在 <code>accounting/</code> 内、产物只能写 <code>webout/</code>、命令走 50 个白名单；未通过检查不许下一步；不签字、不申报、不过账、不付款。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="foot">
+  本卡随每次 run 自动生成同款 <code>HANDOFF.md</code>（在 run 目录里）。数字来自 <code>accounting/install_report.json</code> 与 <code>runs/2026-11_试跑_禾木商贸/06_report/06_checks.json</code>；政策参数仍需按最新公告核对（见 references/02_科目与政策基线.md）。
+</div>
+</div>
+</body>
+</html>
