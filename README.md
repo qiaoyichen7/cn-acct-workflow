@@ -1,5 +1,7 @@
 # cn-acct-workflow
 
+[![selfcheck](https://github.com/qiaoyichen7/cn-acct-workflow/actions/workflows/selfcheck.yml/badge.svg)](https://github.com/qiaoyichen7/cn-acct-workflow/actions/workflows/selfcheck.yml)
+
 > 本地财会（代账）Agent 工作流：**11 道工序 · 60 个预设 · 50 条命令 · 8 个岗位**  
 > 网页是手，引擎是脑，文件是根——每一步可复核、可重跑、可交接。
 
