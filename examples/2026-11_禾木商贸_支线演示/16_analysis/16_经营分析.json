@@ -1,0 +1,56 @@
+{
+  "cmd": "analysis",
+  "period": "2026-11",
+  "kpis": {
+    "period": "2026-11",
+    "revenue": 120000.0,
+    "gross_profit": 50100.0,
+    "gross_margin_pct": 41.75,
+    "net_profit": 25348.0,
+    "net_margin_pct": 21.12,
+    "expense3": 24680.0,
+    "expense_rate_pct": 20.57,
+    "mom_revenue_pct": 20.0,
+    "yoy_revenue_pct": 33.3,
+    "budget_revenue_pct": -7.7,
+    "top3_changes": [
+      {
+        "item": "营业收入",
+        "delta": 20000.0,
+        "prev": 100000.0,
+        "cur": 120000.0
+      },
+      {
+        "item": "营业成本",
+        "delta": 11900.0,
+        "prev": 58000.0,
+        "cur": 69900.0
+      },
+      {
+        "item": "营业利润",
+        "delta": 4928.0,
+        "prev": 20420.0,
+        "cur": 25348.0
+      }
+    ]
+  },
+  "findings": [
+    {
+      "level": "warn",
+      "item": "费用预算",
+      "msg": "三项费用超预算 2580.0 元（111.7%），逐项核对超支原因"
+    }
+  ],
+  "has_prev": true,
+  "has_yoy": true,
+  "has_budget": true,
+  "rows": 15,
+  "checks": [
+    {
+      "name": "营业利润重算",
+      "ok": true,
+      "detail": "见计算项"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,39 @@
+{
+  "cmd": "ocr",
+  "files": 3,
+  "pages": 3,
+  "text_pages": 1,
+  "ocr_pages": 2,
+  "chars": 354,
+  "candidates": 2,
+  "low_conf_pages": 0,
+  "table_rows": 0,
+  "engine": {
+    "pymupdf": true,
+    "rapidocr": true
+  },
+  "checks": [
+    {
+      "name": "至少产出 1 页文本记录",
+      "ok": true,
+      "detail": "3 页"
+    },
+    {
+      "name": "OCR 页均带置信度",
+      "ok": true,
+      "detail": "2 页"
+    },
+    {
+      "name": "低置信度页（<0.8）逐页标注待人工核对",
+      "ok": true,
+      "detail": "0 页"
+    },
+    {
+      "name": "候选表每行均标‘需人工核对=是’",
+      "ok": true,
+      "detail": "2 行"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

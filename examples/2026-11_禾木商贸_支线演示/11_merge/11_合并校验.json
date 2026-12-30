@@ -1,0 +1,53 @@
+{
+  "cmd": "merge",
+  "files": [
+    {
+      "file": "merge_销售部.csv",
+      "rows": 3,
+      "missing_columns": [],
+      "totals": {
+        "金额": 2370.5
+      }
+    },
+    {
+      "file": "merge_行政部.csv",
+      "rows": 3,
+      "missing_columns": [],
+      "totals": {
+        "金额": 1090.97
+      }
+    }
+  ],
+  "file_count": 2,
+  "rows_total": 6,
+  "columns": [
+    "单号",
+    "日期",
+    "部门",
+    "报销人",
+    "费用类型",
+    "金额"
+  ],
+  "totals": [
+    {
+      "column": "金额",
+      "files_sum": 3461.47,
+      "merged_sum": 3461.47,
+      "diff": 0.0
+    }
+  ],
+  "duplicates": 1,
+  "schema_diff": [],
+  "errors": [],
+  "warnings": [],
+  "issues": [
+    [
+      "merge_行政部.csv",
+      4,
+      "重复",
+      "单号",
+      "BX-101",
+      "与 merge_销售部.csv 第2行重复（保留两行，待人工确认）"
+    ]
+  ]
+}

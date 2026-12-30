@@ -1,0 +1,35 @@
+{
+  "cmd": "closing",
+  "period": "2026-11",
+  "revenue": 120000.0,
+  "expense": 94652.0,
+  "net_profit": 25348.0,
+  "cit": 500.0,
+  "post_profit": 24848.0,
+  "vouchers": 4,
+  "lines": 12,
+  "checks": [
+    {
+      "name": "结转收入 − 结转费用 = 净利润（或利润总额 − 所得税）",
+      "ok": true,
+      "detail": "120000.00 − 94652.00 = 25348.00 vs 净利润 25348.00"
+    },
+    {
+      "name": "每张凭证借贷平衡",
+      "ok": true,
+      "detail": "4 张"
+    },
+    {
+      "name": "合计借方 = 合计贷方",
+      "ok": true,
+      "detail": "215652.00"
+    },
+    {
+      "name": "结转后本年利润 = 净利润 − 计提所得税",
+      "ok": true,
+      "detail": "24848.00"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

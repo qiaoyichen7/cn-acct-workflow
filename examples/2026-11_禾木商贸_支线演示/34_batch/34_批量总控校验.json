@@ -1,0 +1,26 @@
+{
+  "cmd": "batch",
+  "clients": 3,
+  "rows": 3,
+  "status_counts": {
+    "可交付": 1,
+    "待关账（高风险）": 1,
+    "未启动": 1
+  },
+  "checks": [
+    {
+      "name": "看板行数 = 客户行数（无错误行）",
+      "ok": true,
+      "detail": "3 / 3"
+    },
+    {
+      "name": "状态取值合法",
+      "ok": true
+    },
+    {
+      "name": "每户都有下一步",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

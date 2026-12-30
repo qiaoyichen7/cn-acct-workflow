@@ -1,0 +1,29 @@
+{
+  "cmd": "deliver",
+  "run": "runs\\2026-11_禾木商贸_参考解",
+  "out_dir": "runs\\2026-11_禾木商贸_支线演示\\30_deliver",
+  "files": 9,
+  "bytes": 12135,
+  "missing": [
+    "16_老板摘要.md（建议）",
+    "99_处理日志.jsonl（建议）"
+  ],
+  "required_missing": [],
+  "checks": [
+    {
+      "name": "必交文件齐全",
+      "ok": true,
+      "detail": "必交 4，缺 0"
+    },
+    {
+      "name": "复制文件数 = 清单行数",
+      "ok": true,
+      "detail": "9 / 9"
+    },
+    {
+      "name": "每个文件都有 SHA256",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

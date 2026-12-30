@@ -1,0 +1,46 @@
+{
+  "cmd": "cashflow",
+  "start": "2026-12-07",
+  "weeks": 13,
+  "opening": 284520.0,
+  "total_receipts": 140600.0,
+  "total_payments": 178000.0,
+  "ending_cash": 247120.0,
+  "min_cash_required": 0.0,
+  "below_min_weeks": [],
+  "scenarios": {
+    "base": {
+      "ending_cash": 247120.0,
+      "min_cash": 240620.0,
+      "min_week": 9,
+      "dropped_items": 0,
+      "below_min_weeks": []
+    },
+    "delay2w": {
+      "ending_cash": 227120.0,
+      "min_cash": 227120.0,
+      "min_week": 12,
+      "dropped_items": 1,
+      "below_min_weeks": []
+    },
+    "delay4w": {
+      "ending_cash": 215120.0,
+      "min_cash": 204020.0,
+      "min_week": 3,
+      "dropped_items": 2,
+      "below_min_weeks": []
+    }
+  },
+  "items": {
+    "receipts": 6,
+    "payments": 8
+  },
+  "checks": [
+    {
+      "name": "期末现金 = 期初 + 回款 − 付款",
+      "ok": true,
+      "detail": "284520.00 + 140600.00 − 178000.00 = 247120.00"
+    }
+  ],
+  "errors": []
+}

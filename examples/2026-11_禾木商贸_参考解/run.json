@@ -1,0 +1,104 @@
+{
+  "client": "禾木商贸",
+  "period": "2026-11",
+  "updated_at": "2026-12-30T12:30:00",
+  "note": "参考解：用练习包标准答案跑通的状态机留档",
+  "stages": {
+    "01_intake": {
+      "status": "done",
+      "gate": {
+        "cmd": "manual.checklist",
+        "ok": true
+      },
+      "artifacts": [
+        "01_intake/01_单据清单.csv"
+      ]
+    },
+    "02_extract": {
+      "status": "done",
+      "gate": {
+        "cmd": "vat(no-error)+recon",
+        "ok": true
+      },
+      "artifacts": [
+        "02_extract/02_票据明细.csv",
+        "02_extract/02_银行流水_标准.csv"
+      ]
+    },
+    "03_voucher": {
+      "status": "done",
+      "gate": {
+        "cmd": "balance",
+        "ok": true,
+        "errors": 0
+      },
+      "artifacts": [
+        "03_voucher/03_凭证草稿.csv",
+        "03_voucher/03_balance.json"
+      ]
+    },
+    "04_recon": {
+      "status": "done",
+      "gate": {
+        "cmd": "recon",
+        "ok": true,
+        "matched": 7
+      },
+      "artifacts": [
+        "04_recon/04_recon.json",
+        "04_recon/04_对账结果.csv"
+      ]
+    },
+    "05_close": {
+      "status": "done",
+      "gate": {
+        "cmd": "trial(W_UNCLOSED=0)",
+        "ok": true
+      },
+      "artifacts": [
+        "05_close/05_月末结转.csv",
+        "05_close/05_全部凭证.csv"
+      ]
+    },
+    "06_report": {
+      "status": "done",
+      "gate": {
+        "cmd": "checks",
+        "ok": true,
+        "ok_count": 6,
+        "total": 6
+      },
+      "artifacts": [
+        "06_report/06_科目余额表.csv",
+        "06_report/06_利润表.csv",
+        "06_report/06_资产负债表.csv",
+        "06_report/06_checks.json"
+      ]
+    },
+    "07_tax": {
+      "status": "done",
+      "gate": {
+        "cmd": "vat",
+        "ok": true,
+        "vat_payable": 1200.0,
+        "surcharge": 72.0
+      },
+      "artifacts": [
+        "07_tax/07_增值税测算.csv",
+        "07_tax/07_增值税测算.json"
+      ]
+    },
+    "08_review": {
+      "status": "done",
+      "gate": {
+        "cmd": "review",
+        "ok": true,
+        "pass_rate": 1.0
+      },
+      "artifacts": [
+        "08_review/08_复核记录.csv",
+        "08_review/08_质检报告.json"
+      ]
+    }
+  }
+}

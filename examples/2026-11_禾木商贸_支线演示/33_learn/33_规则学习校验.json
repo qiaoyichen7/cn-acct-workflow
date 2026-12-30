@@ -1,0 +1,41 @@
+{
+  "cmd": "learn",
+  "base_rows": 13,
+  "corrected_rows": 13,
+  "changed_rows": 2,
+  "new_rules": 2,
+  "merged": 0,
+  "conflicts": [],
+  "rules": 2,
+  "active": 2,
+  "preview_hits": 2,
+  "checks": [
+    {
+      "name": "规则号唯一",
+      "ok": true,
+      "detail": "2 条"
+    },
+    {
+      "name": "每条规则至少 1 个样本",
+      "ok": true,
+      "detail": "2 条新增"
+    },
+    {
+      "name": "规则样本行都能在原表找到",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "冲突规则未启用（同一特征不同科目）",
+      "ok": true,
+      "detail": "无冲突"
+    },
+    {
+      "name": "命中预览行均与现分类不同",
+      "ok": true,
+      "detail": "2 行"
+    }
+  ],
+  "errors": [],
+  "issues": []
+}

@@ -1,0 +1,31 @@
+{
+  "cmd": "vat",
+  "entity": "small",
+  "sales_ex_tax": 120000.0,
+  "vat_payable": 1200.0,
+  "vat_lines": [
+    [
+      "第1栏 应征增值税不含税销售额(3%征收率)",
+      120000.0
+    ],
+    [
+      "第15栏 本期应纳税额",
+      3600.0
+    ],
+    [
+      "第16栏 本期应纳税额减征额",
+      2400.0
+    ],
+    [
+      "第20栏 应纳税额合计",
+      1200.0
+    ]
+  ],
+  "surcharge_full": 144.0,
+  "surcharge_reduced": 72.0,
+  "total_payable": 1272.0,
+  "errors": [],
+  "warnings": [],
+  "tax_burden_on_exempt_sales_pct": 1.0,
+  "ok": true
+}

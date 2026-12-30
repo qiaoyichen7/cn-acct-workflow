@@ -1,0 +1,21 @@
+{
+  "period": "2026-11",
+  "vouchers_total": 17,
+  "vouchers_reviewed": 17,
+  "passed": 17,
+  "pass_rate": 1.0,
+  "low_conf_unreviewed": 0,
+  "error_mix": {},
+  "checks": {
+    "ok": 6,
+    "total": 6
+  },
+  "risks": [
+    "练习数据全对，真实业务首月须 100% 复核",
+    "月末工资计提与实发口径需下月核对"
+  ],
+  "next": [
+    "季末预提企业所得税",
+    "12 月房租发票跟催"
+  ]
+}

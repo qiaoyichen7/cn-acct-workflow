@@ -1,0 +1,42 @@
+{
+  "cmd": "closecheck",
+  "summary": {
+    "total": 12,
+    "done": 9,
+    "evidence_ok": 8,
+    "high": 4,
+    "mid": 0,
+    "low": 8
+  },
+  "issue_counts": {
+    "必需任务未完成（进行中不等于完成）": 1,
+    "已完成但无有效完成证据": 1,
+    "差异 1200.00 未处理": 1,
+    "必需任务未完成": 1
+  },
+  "checks": [
+    {
+      "name": "看板行数 = 清单任务数（去重后）",
+      "ok": true,
+      "detail": "12 / 12"
+    },
+    {
+      "name": "必需任务均有责任人",
+      "ok": true,
+      "detail": "缺责任人 0 项"
+    },
+    {
+      "name": "已完成任务均有证据",
+      "ok": false,
+      "detail": "已完成 9 项，证据齐全 8 项"
+    },
+    {
+      "name": "高风险事项 = 0 才能结账",
+      "ok": false,
+      "detail": "高风险 4 项"
+    }
+  ],
+  "errors": [],
+  "issues": [],
+  "can_close": false
+}

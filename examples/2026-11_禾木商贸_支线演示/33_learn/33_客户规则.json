@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "client": "杭州禾木商贸有限公司",
+  "updated": "2026-12-30",
+  "rules": [
+    {
+      "id": "R001",
+      "match": {
+        "field": "对方",
+        "op": "contains",
+        "value": "张三"
+      },
+      "set": {
+        "分类": "股东借款",
+        "建议借方": "其他应收款—股东"
+      },
+      "count": 1,
+      "samples": [
+        "9"
+      ],
+      "source": "人工纠正",
+      "status": "启用",
+      "created": "2026-12-30",
+      "note": ""
+    },
+    {
+      "id": "R002",
+      "match": {
+        "field": "对方",
+        "op": "contains",
+        "value": "现金"
+      },
+      "set": {
+        "分类": "备用金",
+        "建议借方": "库存现金"
+      },
+      "count": 1,
+      "samples": [
+        "10"
+      ],
+      "source": "人工纠正",
+      "status": "启用",
+      "created": "2026-12-30",
+      "note": ""
+    }
+  ]
+}

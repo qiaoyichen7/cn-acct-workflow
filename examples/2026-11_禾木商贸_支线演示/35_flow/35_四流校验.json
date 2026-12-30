@@ -1,0 +1,64 @@
+{
+  "cmd": "flow",
+  "contracts": 3,
+  "complete": 2,
+  "gaps": 1,
+  "invoices": 3,
+  "linked_invoices": 3,
+  "unlinked_invoices": 0,
+  "payments": 3,
+  "linked_payments": 3,
+  "unlinked_payments": 0,
+  "vouchers": 2,
+  "totals": {
+    "contract": 130000.0,
+    "invoiced": 120000.0,
+    "paid": 110000.0,
+    "unlinked_invoice_amt": 0.0,
+    "unlinked_payment_amt": 0.0
+  },
+  "checks": [
+    {
+      "name": "合同数 = 四流表行数",
+      "ok": true,
+      "detail": "3 / 3"
+    },
+    {
+      "name": "每份合同恰一行",
+      "ok": true,
+      "detail": "3 份"
+    },
+    {
+      "name": "发票金额守恒（关联 + 未关联 = 总额）",
+      "ok": true,
+      "detail": "120000.00 + 0.00 vs 120000.00"
+    },
+    {
+      "name": "资金金额守恒（关联 + 未关联 = 总额）",
+      "ok": true,
+      "detail": "110000.00 + 0.00 vs 110000.00"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "issues": [
+    [
+      4,
+      "四流缺口",
+      "高",
+      "HT-2026-003 杭州丙科技有限公司：发票缺 10000.00"
+    ],
+    [
+      4,
+      "四流缺口",
+      "高",
+      "HT-2026-003 杭州丙科技有限公司：资金缺 20000.00"
+    ],
+    [
+      4,
+      "四流缺口",
+      "高",
+      "HT-2026-003 杭州丙科技有限公司：缺凭证"
+    ]
+  ]
+}

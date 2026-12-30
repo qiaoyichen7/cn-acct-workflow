@@ -1,0 +1,28 @@
+{
+  "cmd": "bean",
+  "transactions": 17,
+  "postings": 45,
+  "accounts": 14,
+  "currency": "CNY",
+  "period": "2026-11",
+  "unbalanced": 0,
+  "checks": [
+    {
+      "name": "每笔交易借贷平衡（合计为 0）",
+      "ok": true,
+      "detail": "不平 0 笔"
+    },
+    {
+      "name": "交易数 = 有效凭证数",
+      "ok": true,
+      "detail": "17 笔"
+    },
+    {
+      "name": "全部科目已 open",
+      "ok": true,
+      "detail": "14 个账户"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

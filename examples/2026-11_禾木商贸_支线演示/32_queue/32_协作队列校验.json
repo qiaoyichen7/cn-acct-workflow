@@ -1,0 +1,39 @@
+{
+  "cmd": "queue",
+  "tasks": 55,
+  "open": 55,
+  "high_open": 8,
+  "by_level": {
+    "中": 47,
+    "高": 8
+  },
+  "by_target": {
+    "内部": 45,
+    "客户": 4,
+    "客户或会计": 6
+  },
+  "by_status": {
+    "未处理": 55
+  },
+  "checks": [
+    {
+      "name": "任务号唯一",
+      "ok": true,
+      "detail": "55 条"
+    },
+    {
+      "name": "状态取值合法",
+      "ok": true
+    },
+    {
+      "name": "已解决/已关闭均有处理结果",
+      "ok": true,
+      "detail": "0 条已关闭"
+    },
+    {
+      "name": "每条任务都有对象与建议问法",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

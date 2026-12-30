@@ -1,0 +1,29 @@
+{
+  "cmd": "iit",
+  "period": "2026-11",
+  "employees": 3,
+  "total_due": 26302.0,
+  "total_paid": 22280.0,
+  "total_current": 4022.0,
+  "bonus_rows": 2,
+  "bonus_tax": 12870.0,
+  "checks": [
+    {
+      "name": "员工数 = 输出行数",
+      "ok": true,
+      "detail": "3 人"
+    },
+    {
+      "name": "本月应预扣 ≥ 0",
+      "ok": true,
+      "detail": "全部非负"
+    },
+    {
+      "name": "累计应预扣 ≥ 累计已预缴时本月才需预扣",
+      "ok": true,
+      "detail": "公式复核通过"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

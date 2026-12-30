@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年11月 · 小规模商贸公司 一套账练习包</title>
+<style>
+:root{
+  --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#eef2f7; --card:#ffffff;
+  --blue:#2563eb; --blue-bg:#eff6ff; --green:#047857; --green-bg:#ecfdf5;
+  --amber:#b45309; --amber-bg:#fffbeb; --red:#b91c1c; --red-bg:#fef2f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 20px 70px}
+header.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px 22px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:600;margin:0 0 8px}
+h1{font-size:28px;line-height:1.3;margin:0 0 10px;font-weight:700;letter-spacing:.01em}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;padding:3px 10px;border-radius:999px;background:#f3f4f6;color:#374151;border:1px solid var(--line)}
+.chip.b{background:var(--blue-bg);color:#1d4ed8;border-color:#dbeafe}
+.chip.g{background:var(--green-bg);color:#065f46;border-color:#d1fae5}
+.toolbar{display:flex;gap:10px;align-items:center;margin:14px 0 0;flex-wrap:wrap}
+button.toggle{font:inherit;font-size:13px;padding:7px 14px;border-radius:8px;border:1px solid var(--blue);
+  background:var(--blue);color:#fff;cursor:pointer}
+button.toggle:hover{opacity:.9}
+.hint{font-size:12.5px;color:var(--muted)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0 22px}
+nav.toc b{font-size:13px;color:var(--muted);font-weight:600;display:block;margin-bottom:6px}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+nav.toc li{font-size:13.5px;padding:1px 0}
+nav.toc a{color:#1f2937;text-decoration:none;border-bottom:1px dotted #cbd5e1}
+nav.toc a:hover{color:var(--blue);border-color:var(--blue)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:0 0 18px}
+h2{font-size:20px;margin:0 0 14px;font-weight:700;padding-left:12px;border-left:4px solid var(--blue);line-height:1.35}
+h3{font-size:15.5px;margin:20px 0 8px;font-weight:600}
+h4{font-size:13.5px;margin:14px 0 6px;color:#374151;font-weight:600}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:3px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:13.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+th{background:#f3f4f6;font-weight:600;text-align:left;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.sum td{background:#f9fafb;font-weight:600}
+tr.grand td{background:#eef2ff;font-weight:700}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:5px;background:#f3f4f6;color:#4b5563;margin-right:4px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.callout{border-left:3px solid var(--blue);background:var(--blue-bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px}
+.callout.warn{border-color:#d97706;background:var(--amber-bg)}
+.callout.bad{border-color:#dc2626;background:var(--red-bg)}
+.callout.ok{border-color:#059669;background:var(--green-bg)}
+.callout b{font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:12.5px}
+.flow span.node{background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+.flow span.arr{color:#9ca3af}
+.small{font-size:12.5px;color:var(--muted)}
+.blank{color:#9ca3af}
+.voucher-block{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;background:#fff}
+.voucher-block table{margin:6px 0 0}
+.rowhint{font-size:12px;color:var(--muted);margin-top:6px}
+body.hide-answers .answer{display:none}
+.mask-note{display:none;font-size:13px;color:var(--muted);padding:10px 14px;border:1px dashed #cbd5e1;border-radius:8px;margin:6px 0}
+body.hide-answers .mask-note{display:block}
+.qa{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.qa .q{font-weight:600}
+.qa .a{margin-top:6px;font-size:13.5px}
+.score-bands{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.band{font-size:12.5px;padding:4px 10px;border-radius:6px;background:#f3f4f6;border:1px solid var(--line)}
+footer{font-size:12px;color:var(--muted);margin-top:24px;text-align:center;line-height:1.8}
+@media (max-width:680px){
+  nav.toc ol{columns:1}
+  h1{font-size:22px}
+  section{padding:16px 14px}
+  table{font-size:12.5px}
+  th,td{padding:5px 6px}
+}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .toolbar,nav.toc{display:none}
+  section,header.hero{border:none;border-radius:0;padding:8px 0;margin:0 0 8px}
+  h2{page-break-after:avoid}
+  tr{page-break-inside:avoid}
+  table{font-size:11px}
+  body.hide-answers .answer{display:block}
+  body.hide-answers .mask-note{display:none}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">会计练习包 · 第 1 号</p>
+  <h1>一套账，从票据走到报表</h1>
+  <p class="sub">2026 年 11 月 · 杭州禾木商贸有限公司（小规模纳税人 · 商贸）· 17 张凭证 · 一次完整月结</p>
+  <div class="chips">
+    <span class="chip b">用时约 3–4 小时</span>
+    <span class="chip">难度 ★★☆ 入门</span>
+    <span class="chip">17 张凭证</span>
+    <span class="chip">含标准答案与讲解</span>
+    <span class="chip g">可打印</span>
+  </div>
+  <div class="toolbar">
+    <button class="toggle" onclick="toggleAns(this)">遮住答案（练习模式）</button>
+    <span class="hint">做题时点一下，第 6–9 节会自动隐藏；再点恢复。</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <b>目录</b>
+  <ol>
+    <li><a href="#s0">怎么用这套包</a></li>
+    <li><a href="#s1">公司档案与政策参数</a></li>
+    <li><a href="#s2">期初资料</a></li>
+    <li><a href="#s3">本月 17 笔业务全景</a></li>
+    <li><a href="#s4">原始单据</a></li>
+    <li><a href="#s5">你的任务</a></li>
+    <li><a href="#s6">标准答案（17 张凭证）</a></li>
+    <li><a href="#s7">月末结转清单与下月待办</a></li>
+    <li><a href="#s8">成果核对：试算表 / 利润表 / 资产负债表 / 申报表</a></li>
+    <li><a href="#s9">自评打分</a></li>
+    <li><a href="#s10">常见错误 Top 12</a></li>
+    <li><a href="#s11">进阶练习</a></li>
+    <li><a href="#s12">三天训练日程</a></li>
+    <li><a href="#s13">术语小词典</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 00 ============ -->
+<section id="s0">
+  <h2>00 怎么用这套包</h2>
+  <p>这是一套<strong>回放式练习</strong>：所有数字都是编好的，答案唯一。你只需要按顺序做完 17 张凭证，然后拿结果去和第六节的答案、第九节的判分表对，就能知道自己是「真会了」还是「看着会」。</p>
+  <ol>
+    <li><strong>先做题</strong>：点右上角「遮住答案」，只读第 1–5 节，在纸上（或 SaaS 里）把 17 张凭证写出来。</li>
+    <li><strong>再对答案</strong>：取消遮罩，打开第 6 节，一张一张比科目、金额、方向。</li>
+    <li><strong>最后算分</strong>：用第 9 节打表，记录错因；再读第 10 节，把错误归类。</li>
+  </ol>
+  <div class="callout">
+    <b>建议分三次做，别一口气做完。</b><br>
+    第一次（60 分钟）：读第 1–4 节，写出 8 张日常凭证（记-001 到 记-009，跳过月末）。<br>
+    第二次（60 分钟）：写 9 张月末凭证（记-010 到 记-017）。<br>
+    第三次（40 分钟）：出表、填第 8 节核对表、打分。
+  </div>
+  <p class="small">也可以在软件里做：在易代账 / 柠檬云等开一个<strong>练习账套</strong>，把期初余额录进去，再逐笔录 17 笔，最后看软件自动生成的「科目余额表」是否与本包第 8 节一致。系统分科目代码不同没关系，看名称。</p>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <h2>01 公司档案与政策参数</h2>
+  <h3>1.1 基本信息</h3>
+  <dl class="kv">
+    <dt>公司名称</dt><dd>杭州禾木商贸有限公司</dd>
+    <dt>统一社会信用代码</dt><dd>91330106MA2H8K9X7Q（虚构）</dd>
+    <dt>注册地址</dt><dd>杭州市西湖区文三路 100 号 2 幢 301 室</dd>
+    <dt>主营业务</dt><dd>日用百货批发与零售（一般商贸，无进出口、无生产）</dd>
+    <dt>纳税人资格</dt><dd>增值税小规模纳税人（未登记一般纳税人）</dd>
+    <dt>申报方式</dt><dd>增值税<strong>按月申报</strong>；企业所得税按季预缴、年度汇算清缴（为便于练习，本例设为按月申报）</dd>
+    <dt>适用会计制度</dt><dd>《小企业会计准则》</dd>
+    <dt>开户银行</dt><dd>中国工商银行杭州文三路支行</dd>
+    <dt>银行账号</dt><dd>1202 0263 0900 0000 888（虚构）</dd>
+    <dt>练习期间</dt><dd>2026 年 11 月 1 日 — 11 月 30 日</dd>
+  </dl>
+
+  <h3>1.2 政策参数（做题时按这里的设定算，不要去查实时政策）</h3>
+  <table>
+    <tr><th>事项</th><th>本例设定</th><th>依据 / 说明</th></tr>
+    <tr><td>增值税征收率</td><td>1%</td><td>小规模纳税人 3% 征收率减按 1% 征收，执行至 2027-12-31（财政部 税务总局公告 2023 年第 19 号）</td></tr>
+    <tr><td>月销售额免税线</td><td>月不含税销售额 ≤ 10 万元免征；<strong>本例 12 万元，超过，全额计税</strong></td><td>同上公告。按季申报时口径为季度 ≤ 30 万元</td></tr>
+    <tr><td>城建税 / 教育费附加 / 地方教育附加</td><td>7% / 3% / 2%，<strong>均减半</strong></td><td>「六税两费」减半，执行至 2027-12-31（2023 年第 12 号公告）；公司位于市区，城建税 7%</td></tr>
+    <tr><td>企业所得税</td><td>小型微利企业：年应纳税所得额 ≤ 300 万元，减按 25% 计入、20% 税率，<strong>实际税负 5%</strong>；按季预缴</td><td>2023 年第 12 号公告。11 月非季度末，<strong>本月不计提</strong></td></tr>
+    <tr><td>存货计价</td><td>月末一次加权平均法</td><td>见 4.6 存货收发存表</td></tr>
+    <tr><td>固定资产折旧</td><td>年限平均法；电子设备 3 年（36 个月），预计净残值 0</td><td>见 4.7 折旧计算表</td></tr>
+    <tr><td>收入确认</td><td>发出商品、取得收款权利时确认（控制权转移）</td><td>现销：收款；赊销：对方签收</td></tr>
+  </table>
+  <div class="callout warn">
+    <b>一个必须记住的红线：</b>小规模纳税人<strong>不能抵扣进项税额</strong>。取得增值税专用发票或普通发票，一律按「价税合计」计入成本或费用，不能拆出税额去抵扣。这是本套题里最容易错的第一名。
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <h2>02 期初资料（2026-11-01）</h2>
+  <h3>2.1 期初余额表</h3>
+  <table>
+    <tr><th>科目代码</th><th>科目名称</th><th>方向</th><th class="num">期初余额（元）</th></tr>
+    <tr><td>1001</td><td>库存现金</td><td>借</td><td class="num">5,000.00</td></tr>
+    <tr><td>1002</td><td>银行存款</td><td>借</td><td class="num">220,000.00</td></tr>
+    <tr><td>1122</td><td>应收账款</td><td>借</td><td class="num">45,000.00</td></tr>
+    <tr><td>1405</td><td>库存商品</td><td>借</td><td class="num">60,000.00</td></tr>
+    <tr><td>1601</td><td>固定资产</td><td>借</td><td class="num">7,200.00</td></tr>
+    <tr><td>1602</td><td>累计折旧</td><td>贷</td><td class="num">400.00</td></tr>
+    <tr><td>2202</td><td>应付账款</td><td>贷</td><td class="num">30,000.00</td></tr>
+    <tr><td>2211</td><td>应付职工薪酬</td><td>贷</td><td class="num">12,000.00</td></tr>
+    <tr><td>3001</td><td>实收资本</td><td>贷</td><td class="num">200,000.00</td></tr>
+    <tr><td>3104</td><td>利润分配—未分配利润</td><td>贷</td><td class="num">94,800.00</td></tr>
+    <tr class="sum"><td colspan="3">借方合计 / 贷方合计</td><td class="num">337,200.00</td></tr>
+  </table>
+  <p class="small">期初试算平衡：借方 337,200 = 贷方 337,200。练习时先核一遍，不平衡就别往下做。</p>
+
+  <h3>2.2 期初明细（做「收货款」「付货款」时要对上是谁）</h3>
+  <table>
+    <tr><th>项目</th><th>对象</th><th class="num">金额 / 数量</th><th>备注</th></tr>
+    <tr><td>应收账款</td><td>杭州知味餐饮管理有限公司（下文称 A 公司）</td><td class="num">45,000.00</td><td>10 月销售货款，11 月 3 日收回</td></tr>
+    <tr><td>应付账款</td><td>宁波 B 食品有限公司</td><td class="num">30,000.00</td><td>10 月采购货款，11 月 4 日支付</td></tr>
+    <tr><td>库存商品</td><td>甲商品</td><td class="num">100 件 / 单价 600 / 60,000.00</td><td>单价为含税采购成本（小规模）</td></tr>
+    <tr><td>应付职工薪酬</td><td>10 月工资</td><td class="num">12,000.00</td><td>9 月已计提，11 月 5 日发放</td></tr>
+    <tr><td>固定资产</td><td>电子设备 1 台</td><td class="num">原值 7,200.00，已提折旧 400.00，净值 6,800.00</td><td>已计提 2 个月，每月 200</td></tr>
+  </table>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <h2>03 本月 17 笔业务全景</h2>
+  <p>下表是本月全部业务。每笔业务对应一张记账凭证，编号 <strong>记-001 到 记-017</strong>。月末那 8 笔（记-010 到 记-017）是「算出来的」，不是发生了钱的收付。</p>
+  <table>
+    <tr><th>序号</th><th>日期</th><th>业务摘要</th><th>原始单据</th><th>凭证号</th></tr>
+    <tr><td>1</td><td>11-03</td><td>收到 A 公司前欠货款 45,000 元，银行到账</td><td>银行进账回单</td><td>记-001</td></tr>
+    <tr><td>2</td><td>11-04</td><td>支付宁波 B 供应商前欠货款 30,000 元</td><td>银行付款回单</td><td>记-002</td></tr>
+    <tr><td>3</td><td>11-05</td><td>代发 10 月工资 12,000 元</td><td>工资代发清单</td><td>记-003</td></tr>
+    <tr><td>4</td><td>11-06</td><td>向杭州丰禾供应链购入甲商品 100 件，价税合计 56,500 元，货已入库，款未付</td><td>普通发票 26332000000020000011</td><td>记-004</td></tr>
+    <tr><td>5</td><td>11-08</td><td>支付 11 月房租 3,000 元</td><td>普通发票 + 付款回单</td><td>记-005</td></tr>
+    <tr><td>6</td><td>11-08</td><td>支付办公用品 600 元、水电费 460 元，合计 1,060 元</td><td>普通发票 2 张 + 付款回单</td><td>记-006</td></tr>
+    <tr><td>7</td><td>11-10</td><td>向知味餐饮销售甲商品 60 件，价税合计 60,600 元，款已收</td><td>销项普通发票 26332000000010000001</td><td>记-007</td></tr>
+    <tr><td>8</td><td>11-12</td><td>支付银行账户管理费 20 元</td><td>银行扣费回单</td><td>记-008</td></tr>
+    <tr><td>9</td><td>11-18</td><td>向青禾便利店赊销甲商品 60 件，价税合计 60,600 元，款未收</td><td>销项普通发票 26332000000010000002</td><td>记-009</td></tr>
+    <tr><td>10</td><td>11-30</td><td>计提 11 月工资：店长 6,000 元，销售 2 人各 6,000 元</td><td>工资表</td><td>记-010</td></tr>
+    <tr><td>11</td><td>11-30</td><td>计提 11 月单位承担社保 2,400 元</td><td>社保缴费计算表</td><td>记-011</td></tr>
+    <tr><td>12</td><td>11-30</td><td>计提固定资产折旧 200 元</td><td>折旧计算表</td><td>记-012</td></tr>
+    <tr><td>13</td><td>11-30</td><td>结转本月销售成本（120 件）</td><td>存货收发存表</td><td>记-013</td></tr>
+    <tr><td>14</td><td>11-30</td><td>计提城建税及教育费附加（减半）</td><td>附加税费计算表</td><td>记-014</td></tr>
+    <tr><td>15</td><td>11-30</td><td>转出本月未交增值税</td><td>增值税计算表</td><td>记-015</td></tr>
+    <tr><td>16</td><td>11-30</td><td>结转本月主营业务收入</td><td>结转表</td><td>记-016</td></tr>
+    <tr><td>17</td><td>11-30</td><td>结转本月主营业务成本、税金及附加、期间费用</td><td>结转表</td><td>记-017</td></tr>
+  </table>
+  <div class="flow">
+    <span class="node">收票 / 收付款</span><span class="arr">→</span>
+    <span class="node">制单（记-001~009）</span><span class="arr">→</span>
+    <span class="node">计提（工资 / 社保 / 折旧 / 税金）</span><span class="arr">→</span>
+    <span class="node">结转成本与损益</span><span class="arr">→</span>
+    <span class="node">出表</span><span class="arr">→</span>
+    <span class="node">次月申报</span>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <h2>04 原始单据</h2>
+
+  <h3>4.1 销项发票（公司开出去的两张）</h3>
+  <table>
+    <tr><th>发票号码</th><th>开票日期</th><th>购买方</th><th>项目</th><th class="num">数量</th><th class="num">单价(不含税)</th><th class="num">金额</th><th>征收率</th><th class="num">税额</th><th class="num">价税合计</th></tr>
+    <tr><td>26332000000010000001</td><td>2026-11-10</td><td>杭州知味餐饮管理有限公司</td><td>甲商品</td><td class="num">60</td><td class="num">1,000.00</td><td class="num">60,000.00</td><td>1%</td><td class="num">600.00</td><td class="num">60,600.00</td></tr>
+    <tr><td>26332000000010000002</td><td>2026-11-18</td><td>杭州青禾便利店有限公司</td><td>甲商品</td><td class="num">60</td><td class="num">1,000.00</td><td class="num">60,000.00</td><td>1%</td><td class="num">600.00</td><td class="num">60,600.00</td></tr>
+  </table>
+  <p class="small">两张均为增值税普通发票（数电票，20 位发票号码）。第 1 张款已收（银行），第 2 张赊销。</p>
+
+  <h3>4.2 进项发票（公司收进来的一张）</h3>
+  <table>
+    <tr><th>发票号码</th><th>开票日期</th><th>销售方</th><th>项目</th><th class="num">数量</th><th class="num">单价(不含税)</th><th class="num">金额</th><th>税率</th><th class="num">税额</th><th class="num">价税合计</th></tr>
+    <tr><td>26332000000020000011</td><td>2026-11-06</td><td>杭州丰禾供应链有限公司</td><td>甲商品</td><td class="num">100</td><td class="num">500.00</td><td class="num">50,000.00</td><td>13%</td><td class="num">6,500.00</td><td class="num">56,500.00</td></tr>
+  </table>
+  <p class="small">增值税普通发票。<strong>小规模纳税人不得抵扣</strong>，入账成本 = 价税合计 56,500 元（不是 50,000）。</p>
+
+  <h3>4.3 费用票据</h3>
+  <table>
+    <tr><th>日期</th><th>收款方</th><th>内容</th><th class="num">金额(不含税)</th><th>税率</th><th class="num">税额</th><th class="num">价税合计</th></tr>
+    <tr><td>2026-11-08</td><td>杭州学军物业管理有限公司</td><td>11 月房租</td><td class="num">2,857.14</td><td>5%</td><td class="num">142.86</td><td class="num">3,000.00</td></tr>
+    <tr><td>2026-11-08</td><td>杭州文三办公用品有限公司</td><td>办公用品</td><td class="num">530.97</td><td>13%</td><td class="num">69.03</td><td class="num">600.00</td></tr>
+    <tr><td>2026-11-08</td><td>国网杭州供电公司</td><td>11 月电费</td><td class="num">407.08</td><td>13%</td><td class="num">52.92</td><td class="num">460.00</td></tr>
+  </table>
+  <p class="small">三张均为普通发票，价税合计 3,000 + 1,060 = 4,060 元，全额计入费用。</p>
+
+  <h3>4.4 银行流水（11 月，期初余额 220,000.00）</h3>
+  <table>
+    <tr><th>序</th><th>日期</th><th>摘要</th><th>对方户名</th><th class="num">收入</th><th class="num">支出</th><th class="num">余额</th></tr>
+    <tr><td>1</td><td>11-03</td><td>货款</td><td>杭州知味餐饮管理有限公司</td><td class="num">45,000.00</td><td class="num">—</td><td class="num">265,000.00</td></tr>
+    <tr><td>2</td><td>11-04</td><td>货款</td><td>宁波 B 食品有限公司</td><td class="num">—</td><td class="num">30,000.00</td><td class="num">235,000.00</td></tr>
+    <tr><td>3</td><td>11-05</td><td>代发工资</td><td>10 月工资（3 人）</td><td class="num">—</td><td class="num">12,000.00</td><td class="num">223,000.00</td></tr>
+    <tr><td>4</td><td>11-08</td><td>房租</td><td>杭州学军物业管理有限公司</td><td class="num">—</td><td class="num">3,000.00</td><td class="num">220,000.00</td></tr>
+    <tr><td>5</td><td>11-08</td><td>办公费 / 水电</td><td>杭州文三办公用品、国网杭州供电</td><td class="num">—</td><td class="num">1,060.00</td><td class="num">218,940.00</td></tr>
+    <tr><td>6</td><td>11-10</td><td>货款</td><td>杭州知味餐饮管理有限公司</td><td class="num">60,600.00</td><td class="num">—</td><td class="num">279,540.00</td></tr>
+    <tr><td>7</td><td>11-12</td><td>手续费</td><td>账户管理费</td><td class="num">—</td><td class="num">20.00</td><td class="num">279,520.00</td></tr>
+    <tr class="sum"><td colspan="4">本月合计（收入 / 支出）</td><td class="num">105,600.00</td><td class="num">46,080.00</td><td class="num">期末 279,520.00</td></tr>
+  </table>
+
+  <h3>4.5 工资表（11 月）</h3>
+  <table>
+    <tr><th>姓名</th><th>岗位</th><th class="num">应发工资</th><th class="num">个人社保</th><th class="num">个人所得税</th><th class="num">实发工资</th><th class="num">单位社保</th></tr>
+    <tr><td>张伟</td><td>店长（管理）</td><td class="num">6,000.00</td><td class="num">400.00</td><td class="num">18.00</td><td class="num">5,582.00</td><td class="num">800.00</td></tr>
+    <tr><td>李娜</td><td>销售</td><td class="num">6,000.00</td><td class="num">400.00</td><td class="num">18.00</td><td class="num">5,582.00</td><td class="num">800.00</td></tr>
+    <tr><td>王芳</td><td>销售</td><td class="num">6,000.00</td><td class="num">400.00</td><td class="num">18.00</td><td class="num">5,582.00</td><td class="num">800.00</td></tr>
+    <tr class="sum"><td colspan="2">合计（3 人）</td><td class="num">18,000.00</td><td class="num">1,200.00</td><td class="num">54.00</td><td class="num">16,746.00</td><td class="num">2,400.00</td></tr>
+  </table>
+  <p class="small">个税（累计预扣法、单月简化）：(6,000 − 5,000 − 400) × 3% = 18 元/人。<strong>11 月工资于 12 月 5 日发放、12 月申报个税</strong>；11 月只做「计提」，不写发放分录。</p>
+
+  <h3>4.6 存货收发存表（月末一次加权平均）</h3>
+  <table>
+    <tr><th>项目</th><th class="num">数量（件）</th><th class="num">单价</th><th class="num">金额</th></tr>
+    <tr><td>期初结存</td><td class="num">100</td><td class="num">600.00</td><td class="num">60,000.00</td></tr>
+    <tr><td>本月购入（11-06）</td><td class="num">100</td><td class="num">565.00</td><td class="num">56,500.00</td></tr>
+    <tr class="sum"><td>可供销售合计</td><td class="num">200</td><td class="num">582.50</td><td class="num">116,500.00</td></tr>
+    <tr><td>本月销售（11-10、11-18 各 60 件）</td><td class="num">120</td><td class="num">582.50</td><td class="num">69,900.00</td></tr>
+    <tr class="sum"><td>期末结存</td><td class="num">80</td><td class="num">582.50</td><td class="num">46,600.00</td></tr>
+  </table>
+
+  <h3>4.7 折旧计算表</h3>
+  <table>
+    <tr><th>资产</th><th class="num">原值</th><th>方法 / 年限 / 残值</th><th class="num">月折旧</th><th class="num">已提（2 个月）</th><th class="num">本月计提</th><th class="num">累计折旧</th><th class="num">期末净值</th></tr>
+    <tr><td>电子设备 1 台</td><td class="num">7,200.00</td><td>年限平均法 / 3 年 / 0</td><td class="num">200.00</td><td class="num">400.00</td><td class="num">200.00</td><td class="num">600.00</td><td class="num">6,600.00</td></tr>
+  </table>
+
+  <h3>4.8 你要算出来的两个数</h3>
+  <div class="callout">
+    <b>本月增值税：</b>不含税销售额 = 60,000 + 60,000 = <b>120,000</b> 元，> 10 万元免税线 → 应纳税额 = 120,000 × 1% = <b>1,200</b> 元。<br>
+    <b>附加税费：</b>城建税 1,200×7% = 84 → 减半 <b>42</b>；教育费附加 1,200×3% = 36 → <b>18</b>；地方教育附加 1,200×2% = 24 → <b>12</b>；合计 <b>72</b> 元。
+  </div>
+  <p class="small">别被上面的答案剧透影响：真正的练习是把 17 张凭证写出来，这两个数只是给你核对用的。</p>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <h2>05 你的任务</h2>
+  <ol>
+    <li>按第 3 节的 17 笔业务，逐笔写出记账凭证（日期、摘要、科目到二级、借贷金额）。</li>
+    <li>月末把「计提 / 结转」做完整，确保每张凭证借贷相等。</li>
+    <li>出三样东西：科目余额表（试算平衡）、利润表、资产负债表。</li>
+    <li>回答第 8 节的申报表三个数：应纳税额、附加合计、本期应补税额。</li>
+  </ol>
+  <h3>空白凭证模板（照这个格式手写，或直接抄进软件）</h3>
+  <div class="voucher-block">
+    <table>
+      <tr><th style="width:90px">凭证号</th><th style="width:110px">日期</th><th>摘要</th><th style="width:220px">会计科目（含明细）</th><th class="num" style="width:110px">借方</th><th class="num" style="width:110px">贷方</th></tr>
+      <tr><td>记-___</td><td>11-__</td><td>&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td><td class="num">&nbsp;</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td><td class="num">&nbsp;</td></tr>
+      <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td><td class="num">&nbsp;</td></tr>
+      <tr class="sum"><td colspan="4">合计（借贷必须相等）</td><td class="num">&nbsp;</td><td class="num">&nbsp;</td></tr>
+    </table>
+  </div>
+  <p class="small">小提示：先写「借什么、贷什么」，再填金额；写完每张先自查「借方合计 = 贷方合计」，不等就是方向或金额错了。</p>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6" class="answer">
+  <h2>06 标准答案：17 张凭证</h2>
+  <p class="mask-note">答案已隐藏（练习模式）。做完后点右上角按钮恢复。</p>
+  <table>
+    <tr><th>凭证号</th><th>日期</th><th>摘要</th><th>一级科目</th><th>明细科目</th><th class="num">借方</th><th class="num">贷方</th></tr>
+    <tr><td>记-001</td><td>11-03</td><td>收 A 公司前欠货款</td><td>银行存款</td><td>工行基本户</td><td class="num">45,000.00</td><td class="num">—</td></tr>
+    <tr><td>记-001</td><td>11-03</td><td>收 A 公司前欠货款</td><td>应收账款</td><td>杭州知味餐饮</td><td class="num">—</td><td class="num">45,000.00</td></tr>
+    <tr><td>记-002</td><td>11-04</td><td>付 B 供应商前欠货款</td><td>应付账款</td><td>宁波 B 食品</td><td class="num">30,000.00</td><td class="num">—</td></tr>
+    <tr><td>记-002</td><td>11-04</td><td>付 B 供应商前欠货款</td><td>银行存款</td><td>工行基本户</td><td class="num">—</td><td class="num">30,000.00</td></tr>
+    <tr><td>记-003</td><td>11-05</td><td>发放 10 月工资</td><td>应付职工薪酬</td><td>工资</td><td class="num">12,000.00</td><td class="num">—</td></tr>
+    <tr><td>记-003</td><td>11-05</td><td>发放 10 月工资</td><td>银行存款</td><td>工行基本户</td><td class="num">—</td><td class="num">12,000.00</td></tr>
+    <tr><td>记-004</td><td>11-06</td><td>购入甲商品 100 件入库</td><td>库存商品</td><td>甲商品</td><td class="num">56,500.00</td><td class="num">—</td></tr>
+    <tr><td>记-004</td><td>11-06</td><td>购入甲商品 100 件入库</td><td>应付账款</td><td>杭州丰禾供应链</td><td class="num">—</td><td class="num">56,500.00</td></tr>
+    <tr><td>记-005</td><td>11-08</td><td>支付 11 月房租</td><td>管理费用</td><td>租赁费</td><td class="num">3,000.00</td><td class="num">—</td></tr>
+    <tr><td>记-005</td><td>11-08</td><td>支付 11 月房租</td><td>银行存款</td><td>工行基本户</td><td class="num">—</td><td class="num">3,000.00</td></tr>
+    <tr><td>记-006</td><td>11-08</td><td>支付办公费及水电费</td><td>管理费用</td><td>办公费</td><td class="num">600.00</td><td class="num">—</td></tr>
+    <tr><td>记-006</td><td>11-08</td><td>支付办公费及水电费</td><td>管理费用</td><td>水电费</td><td class="num">460.00</td><td class="num">—</td></tr>
+    <tr><td>记-006</td><td>11-08</td><td>支付办公费及水电费</td><td>银行存款</td><td>工行基本户</td><td class="num">—</td><td class="num">1,060.00</td></tr>
+    <tr><td>记-007</td><td>11-10</td><td>销售甲商品 60 件（款已收）</td><td>银行存款</td><td>工行基本户</td><td class="num">60,600.00</td><td class="num">—</td></tr>
+    <tr><td>记-007</td><td>11-10</td><td>销售甲商品 60 件（款已收）</td><td>主营业务收入</td><td>甲商品</td><td class="num">—</td><td class="num">60,000.00</td></tr>
+    <tr><td>记-007</td><td>11-10</td><td>销售甲商品 60 件（款已收）</td><td>应交税费</td><td>应交增值税</td><td class="num">—</td><td class="num">600.00</td></tr>
+    <tr><td>记-008</td><td>11-12</td><td>支付银行手续费</td><td>财务费用</td><td>手续费</td><td class="num">20.00</td><td class="num">—</td></tr>
+    <tr><td>记-008</td><td>11-12</td><td>支付银行手续费</td><td>银行存款</td><td>工行基本户</td><td class="num">—</td><td class="num">20.00</td></tr>
+    <tr><td>记-009</td><td>11-18</td><td>赊销甲商品 60 件</td><td>应收账款</td><td>杭州青禾便利店</td><td class="num">60,600.00</td><td class="num">—</td></tr>
+    <tr><td>记-009</td><td>11-18</td><td>赊销甲商品 60 件</td><td>主营业务收入</td><td>甲商品</td><td class="num">—</td><td class="num">60,000.00</td></tr>
+    <tr><td>记-009</td><td>11-18</td><td>赊销甲商品 60 件</td><td>应交税费</td><td>应交增值税</td><td class="num">—</td><td class="num">600.00</td></tr>
+    <tr><td>记-010</td><td>11-30</td><td>计提 11 月工资</td><td>管理费用</td><td>职工薪酬—工资</td><td class="num">6,000.00</td><td class="num">—</td></tr>
+    <tr><td>记-010</td><td>11-30</td><td>计提 11 月工资</td><td>销售费用</td><td>职工薪酬—工资</td><td class="num">12,000.00</td><td class="num">—</td></tr>
+    <tr><td>记-010</td><td>11-30</td><td>计提 11 月工资</td><td>应付职工薪酬</td><td>工资</td><td class="num">—</td><td class="num">18,000.00</td></tr>
+    <tr><td>记-011</td><td>11-30</td><td>计提 11 月单位社保</td><td>管理费用</td><td>社保费</td><td class="num">800.00</td><td class="num">—</td></tr>
+    <tr><td>记-011</td><td>11-30</td><td>计提 11 月单位社保</td><td>销售费用</td><td>社保费</td><td class="num">1,600.00</td><td class="num">—</td></tr>
+    <tr><td>记-011</td><td>11-30</td><td>计提 11 月单位社保</td><td>应付职工薪酬</td><td>社会保险费</td><td class="num">—</td><td class="num">2,400.00</td></tr>
+    <tr><td>记-012</td><td>11-30</td><td>计提 11 月折旧</td><td>管理费用</td><td>折旧费</td><td class="num">200.00</td><td class="num">—</td></tr>
+    <tr><td>记-012</td><td>11-30</td><td>计提 11 月折旧</td><td>累计折旧</td><td>—</td><td class="num">—</td><td class="num">200.00</td></tr>
+    <tr><td>记-013</td><td>11-30</td><td>结转本月销售成本</td><td>主营业务成本</td><td>—</td><td class="num">69,900.00</td><td class="num">—</td></tr>
+    <tr><td>记-013</td><td>11-30</td><td>结转本月销售成本</td><td>库存商品</td><td>甲商品</td><td class="num">—</td><td class="num">69,900.00</td></tr>
+    <tr><td>记-014</td><td>11-30</td><td>计提附加税费</td><td>税金及附加</td><td>—</td><td class="num">72.00</td><td class="num">—</td></tr>
+    <tr><td>记-014</td><td>11-30</td><td>计提附加税费</td><td>应交税费</td><td>应交城市维护建设税</td><td class="num">—</td><td class="num">42.00</td></tr>
+    <tr><td>记-014</td><td>11-30</td><td>计提附加税费</td><td>应交税费</td><td>应交教育费附加</td><td class="num">—</td><td class="num">18.00</td></tr>
+    <tr><td>记-014</td><td>11-30</td><td>计提附加税费</td><td>应交税费</td><td>应交地方教育附加</td><td class="num">—</td><td class="num">12.00</td></tr>
+    <tr><td>记-015</td><td>11-30</td><td>转出本月未交增值税</td><td>应交税费</td><td>应交增值税</td><td class="num">1,200.00</td><td class="num">—</td></tr>
+    <tr><td>记-015</td><td>11-30</td><td>转出本月未交增值税</td><td>应交税费</td><td>未交增值税</td><td class="num">—</td><td class="num">1,200.00</td></tr>
+    <tr><td>记-016</td><td>11-30</td><td>结转本月主营业务收入</td><td>主营业务收入</td><td>—</td><td class="num">120,000.00</td><td class="num">—</td></tr>
+    <tr><td>记-016</td><td>11-30</td><td>结转本月主营业务收入</td><td>本年利润</td><td>—</td><td class="num">—</td><td class="num">120,000.00</td></tr>
+    <tr><td>记-017</td><td>11-30</td><td>结转本月成本费用</td><td>本年利润</td><td>—</td><td class="num">94,652.00</td><td class="num">—</td></tr>
+    <tr><td>记-017</td><td>11-30</td><td>结转本月成本费用</td><td>主营业务成本</td><td>—</td><td class="num">—</td><td class="num">69,900.00</td></tr>
+    <tr><td>记-017</td><td>11-30</td><td>结转本月成本费用</td><td>税金及附加</td><td>—</td><td class="num">—</td><td class="num">72.00</td></tr>
+    <tr><td>记-017</td><td>11-30</td><td>结转本月成本费用</td><td>销售费用</td><td>—</td><td class="num">—</td><td class="num">13,600.00</td></tr>
+    <tr><td>记-017</td><td>11-30</td><td>结转本月成本费用</td><td>管理费用</td><td>—</td><td class="num">—</td><td class="num">11,060.00</td></tr>
+    <tr><td>记-017</td><td>11-30</td><td>结转本月成本费用</td><td>财务费用</td><td>—</td><td class="num">—</td><td class="num">20.00</td></tr>
+  </table>
+  <p class="small">全部 17 张凭证、45 行分录，借贷逐张相等。</p>
+
+  <h3>6.2 只讲 8 个容易错的点</h3>
+  <ol>
+    <li><strong>记-004 为什么用 56,500 而不是 50,000？</strong> 因为小规模纳税人不能抵扣进项税，税法上的「不含税金额」对会计成本没有意义，进成本的是你实际付出去的钱。</li>
+    <li><strong>记-006 为什么拆成办公费和水电费两行？</strong> 明细科目要能分开看。软件里同一张凭证可以有多行借方，摘要一致。</li>
+    <li><strong>记-007 为什么收入只有 60,000？</strong> 收到的 60,600 里，600 元是替税务局代收的增值税，不是你的收入。这叫「价税分离」。</li>
+    <li><strong>记-009 的应收账款为什么是 60,600？</strong> 客户欠你的是含税总额。发票开出去那一刻，纳税义务就发生了，哪怕钱没收到。</li>
+    <li><strong>记-010 为什么是「管理费用 6,000 + 销售费用 12,000」而不是全进管理费用？</strong> 店长管全店，销售人员的工资对应销售环节，按受益对象分摊。</li>
+    <li><strong>记-012 为什么不直接把 7,200 一次性进费用？</strong> 固定资产要按使用期间分期折旧，本月只承担 200。</li>
+    <li><strong>记-013 的 69,900 怎么来的？</strong> (60,000 + 56,500) ÷ 200 件 = 582.50 元/件，卖 120 件 × 582.50 = 69,900。不是用 600 也不是用 565。</li>
+    <li><strong>记-015 为什么要把「应交增值税」转成「未交增值税」？</strong> 月末把当月销项清掉，把负债挂到「未交增值税」，次月缴纳时直接冲它，账才干净。</li>
+  </ol>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7" class="answer">
+  <h2>07 月末结转清单与下月待办</h2>
+  <p class="mask-note">答案已隐藏（练习模式）。</p>
+  <h3>7.1 本月末要做的 8 笔（记-010 ~ 记-017）</h3>
+  <table>
+    <tr><th>顺序</th><th>事项</th><th>凭证</th><th>谁做</th><th>依据</th></tr>
+    <tr><td>1</td><td>计提工资</td><td>记-010</td><td>手工 / 软件自动</td><td>工资表</td></tr>
+    <tr><td>2</td><td>计提单位社保</td><td>记-011</td><td>手工</td><td>社保缴费表</td></tr>
+    <tr><td>3</td><td>计提折旧</td><td>记-012</td><td>软件自动（固定资产模块）</td><td>折旧计算表</td></tr>
+    <tr><td>4</td><td>结转销售成本</td><td>记-013</td><td>软件自动（进销存 / 存货核算）</td><td>收发存表</td></tr>
+    <tr><td>5</td><td>计提附加税费</td><td>记-014</td><td>手工 / 软件自动</td><td>增值税计算表</td></tr>
+    <tr><td>6</td><td>转出未交增值税</td><td>记-015</td><td>手工 / 软件自动</td><td>增值税计算表</td></tr>
+    <tr><td>7</td><td>结转收入</td><td>记-016</td><td>软件「期末结转」</td><td>损益类余额</td></tr>
+    <tr><td>8</td><td>结转成本费用</td><td>记-017</td><td>软件「期末结转」</td><td>损益类余额</td></tr>
+  </table>
+  <p class="small">在易代账 / 云帐房一类软件里，第 3、4、7、8 步通常由「期末结转 / 自动结转」一键带出；第 1、2、5、6 步要人工确认参数（工资表、社保基数、税种与减半选项）。别把「一键结转」当成「不用管」——参数错了，它照样给你算错。</p>
+
+  <h3>7.2 12 月（下月）你要做的事</h3>
+  <table>
+    <tr><th>时间</th><th>事项</th><th>金额</th><th>会计分录要点</th></tr>
+    <tr><td>12-05</td><td>发放 11 月工资</td><td class="num">实发 16,746.00</td><td>借 应付职工薪酬—工资 18,000；贷 银行存款 16,746、其他应付款—代扣社保 1,200、应交税费—应交个人所得税 54</td></tr>
+    <tr><td>12-05 前后</td><td>缴纳 11 月社保</td><td class="num">3,600.00</td><td>借 应付职工薪酬—社保 2,400、其他应付款—代扣社保 1,200；贷 银行存款 3,600</td></tr>
+    <tr><td>12-15 前</td><td>申报缴纳 11 月增值税</td><td class="num">1,200.00</td><td>借 应交税费—未交增值税 1,200；贷 银行存款 1,200</td></tr>
+    <tr><td>12-15 前</td><td>申报缴纳附加税费</td><td class="num">72.00</td><td>借 应交税费—城建税 42、—教育费附加 18、—地方教育附加 12；贷 银行存款 72</td></tr>
+    <tr><td>12-15 前</td><td>申报 11 月工资个税（12 月发放时扣缴）</td><td class="num">54.00</td><td>借 应交税费—应交个人所得税 54；贷 银行存款 54（实际所属期以申报口径为准）</td></tr>
+  </table>
+  <div class="callout warn"><b>不要漏：</b>11 月只是「计提」，12 月才要「付出去」。如果 11 月就把「缴纳增值税」做了，12 月又做一次，就是重复记账。</div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s8" class="answer">
+  <h2>08 成果核对</h2>
+  <p class="mask-note">答案已隐藏（练习模式）。</p>
+
+  <h3>8.1 科目余额表（末行试算平衡：借方 398,920 = 贷方 398,920）</h3>
+  <table>
+    <tr><th>科目</th><th class="num">期初借方</th><th class="num">期初贷方</th><th class="num">本期借方</th><th class="num">本期贷方</th><th class="num">期末借方</th><th class="num">期末贷方</th></tr>
+    <tr><td>库存现金</td><td class="num">5,000.00</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">5,000.00</td><td class="num">—</td></tr>
+    <tr><td>银行存款</td><td class="num">220,000.00</td><td class="num">—</td><td class="num">105,600.00</td><td class="num">46,080.00</td><td class="num">279,520.00</td><td class="num">—</td></tr>
+    <tr><td>应收账款</td><td class="num">45,000.00</td><td class="num">—</td><td class="num">60,600.00</td><td class="num">45,000.00</td><td class="num">60,600.00</td><td class="num">—</td></tr>
+    <tr><td>库存商品</td><td class="num">60,000.00</td><td class="num">—</td><td class="num">56,500.00</td><td class="num">69,900.00</td><td class="num">46,600.00</td><td class="num">—</td></tr>
+    <tr><td>固定资产</td><td class="num">7,200.00</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">7,200.00</td><td class="num">—</td></tr>
+    <tr><td>累计折旧</td><td class="num">—</td><td class="num">400.00</td><td class="num">—</td><td class="num">200.00</td><td class="num">—</td><td class="num">600.00</td></tr>
+    <tr><td>应付账款</td><td class="num">—</td><td class="num">30,000.00</td><td class="num">30,000.00</td><td class="num">56,500.00</td><td class="num">—</td><td class="num">56,500.00</td></tr>
+    <tr><td>应付职工薪酬</td><td class="num">—</td><td class="num">12,000.00</td><td class="num">12,000.00</td><td class="num">20,400.00</td><td class="num">—</td><td class="num">20,400.00</td></tr>
+    <tr><td>应交税费</td><td class="num">—</td><td class="num">—</td><td class="num">1,200.00</td><td class="num">2,472.00</td><td class="num">—</td><td class="num">1,272.00</td></tr>
+    <tr><td>实收资本</td><td class="num">—</td><td class="num">200,000.00</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">200,000.00</td></tr>
+    <tr><td>利润分配—未分配利润</td><td class="num">—</td><td class="num">94,800.00</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">94,800.00</td></tr>
+    <tr><td>本年利润</td><td class="num">—</td><td class="num">—</td><td class="num">94,652.00</td><td class="num">120,000.00</td><td class="num">—</td><td class="num">25,348.00</td></tr>
+    <tr><td>主营业务收入</td><td class="num">—</td><td class="num">—</td><td class="num">120,000.00</td><td class="num">120,000.00</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td>主营业务成本</td><td class="num">—</td><td class="num">—</td><td class="num">69,900.00</td><td class="num">69,900.00</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td>税金及附加</td><td class="num">—</td><td class="num">—</td><td class="num">72.00</td><td class="num">72.00</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td>销售费用</td><td class="num">—</td><td class="num">—</td><td class="num">13,600.00</td><td class="num">13,600.00</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td>管理费用</td><td class="num">—</td><td class="num">—</td><td class="num">11,060.00</td><td class="num">11,060.00</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td>财务费用</td><td class="num">—</td><td class="num">—</td><td class="num">20.00</td><td class="num">20.00</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr class="grand"><td>合计</td><td class="num">337,200.00</td><td class="num">337,200.00</td><td class="num">—</td><td class="num">—</td><td class="num">398,920.00</td><td class="num">398,920.00</td></tr>
+  </table>
+
+  <h3>8.2 利润表（2026 年 11 月）</h3>
+  <table>
+    <tr><th>项目</th><th class="num">本月金额（元）</th></tr>
+    <tr><td>一、营业收入</td><td class="num">120,000.00</td></tr>
+    <tr><td>减：营业成本</td><td class="num">69,900.00</td></tr>
+    <tr><td>　　税金及附加</td><td class="num">72.00</td></tr>
+    <tr><td>　　销售费用</td><td class="num">13,600.00</td></tr>
+    <tr><td>　　管理费用</td><td class="num">11,060.00</td></tr>
+    <tr><td>　　财务费用</td><td class="num">20.00</td></tr>
+    <tr class="sum"><td>二、营业利润</td><td class="num">25,348.00</td></tr>
+    <tr><td>三、利润总额</td><td class="num">25,348.00</td></tr>
+    <tr><td>减：所得税费用（按季预缴，本月不计提）</td><td class="num">0.00</td></tr>
+    <tr class="grand"><td>四、净利润</td><td class="num">25,348.00</td></tr>
+  </table>
+
+  <h3>8.3 资产负债表（2026-11-30）</h3>
+  <table>
+    <tr><th>资产</th><th class="num">期初</th><th class="num">期末</th><th>负债和所有者权益</th><th class="num">期初</th><th class="num">期末</th></tr>
+    <tr><td>货币资金</td><td class="num">225,000.00</td><td class="num">284,520.00</td><td>应付账款</td><td class="num">30,000.00</td><td class="num">56,500.00</td></tr>
+    <tr><td>应收账款</td><td class="num">45,000.00</td><td class="num">60,600.00</td><td>应付职工薪酬</td><td class="num">12,000.00</td><td class="num">20,400.00</td></tr>
+    <tr><td>存货</td><td class="num">60,000.00</td><td class="num">46,600.00</td><td>应交税费</td><td class="num">0.00</td><td class="num">1,272.00</td></tr>
+    <tr class="sum"><td>流动资产合计</td><td class="num">330,000.00</td><td class="num">391,720.00</td><td>流动负债合计</td><td class="num">42,000.00</td><td class="num">78,172.00</td></tr>
+    <tr><td>固定资产原价</td><td class="num">7,200.00</td><td class="num">7,200.00</td><td>负债合计</td><td class="num">42,000.00</td><td class="num">78,172.00</td></tr>
+    <tr><td>减：累计折旧</td><td class="num">400.00</td><td class="num">600.00</td><td>实收资本</td><td class="num">200,000.00</td><td class="num">200,000.00</td></tr>
+    <tr><td>固定资产账面价值</td><td class="num">6,800.00</td><td class="num">6,600.00</td><td>未分配利润</td><td class="num">94,800.00</td><td class="num">120,148.00</td></tr>
+    <tr class="sum"><td>非流动资产合计</td><td class="num">6,800.00</td><td class="num">6,600.00</td><td>所有者权益合计</td><td class="num">294,800.00</td><td class="num">320,148.00</td></tr>
+    <tr class="grand"><td>资产总计</td><td class="num">336,800.00</td><td class="num">398,320.00</td><td>负债和所有者权益总计</td><td class="num">336,800.00</td><td class="num">398,320.00</td></tr>
+  </table>
+  <p class="small">未分配利润期末 120,148 = 期初 94,800 + 本月净利润 25,348。</p>
+
+  <h3>8.4 增值税申报表（小规模 · 按月 · 简化示意）</h3>
+  <table>
+    <tr><th>栏次</th><th>项目</th><th class="num">金额（元）</th></tr>
+    <tr><td>1</td><td>应征增值税不含税销售额（3% 征收率）</td><td class="num">120,000.00</td></tr>
+    <tr><td>3</td><td>其中：税控器具开具的普通发票不含税销售额</td><td class="num">120,000.00</td></tr>
+    <tr><td>10</td><td>小微企业免税销售额</td><td class="num">0.00</td></tr>
+    <tr><td>15</td><td>本期应纳税额（120,000 × 3%）</td><td class="num">3,600.00</td></tr>
+    <tr><td>16</td><td>本期应纳税额减征额（120,000 × 2%）</td><td class="num">2,400.00</td></tr>
+    <tr><td>17</td><td>本期免税额</td><td class="num">0.00</td></tr>
+    <tr class="sum"><td>20</td><td>应纳税额合计（15 − 16）</td><td class="num">1,200.00</td></tr>
+    <tr class="grand"><td>22</td><td>本期应补（退）税额</td><td class="num">1,200.00</td></tr>
+  </table>
+  <p class="small">栏次为简化示意，实际表单以当地电子税务局为准；核心逻辑是「先按 3% 算，再减征 2%，实际按 1% 交」。</p>
+
+  <h3>8.5 附加税费（随增值税附征）</h3>
+  <table>
+    <tr><th>项目</th><th>税率</th><th class="num">应纳税额</th><th class="num">减半后应纳</th></tr>
+    <tr><td>城市维护建设税</td><td>7%</td><td class="num">84.00</td><td class="num">42.00</td></tr>
+    <tr><td>教育费附加</td><td>3%</td><td class="num">36.00</td><td class="num">18.00</td></tr>
+    <tr><td>地方教育附加</td><td>2%</td><td class="num">24.00</td><td class="num">12.00</td></tr>
+    <tr class="grand"><td>合计</td><td>—</td><td class="num">144.00</td><td class="num">72.00</td></tr>
+  </table>
+
+  <h3>8.6 三方核对表（做完必须能对上）</h3>
+  <table>
+    <tr><th>核对项</th><th>一侧</th><th class="num">金额</th><th>另一侧</th><th class="num">金额</th><th class="num">差异</th></tr>
+    <tr><td>① 销售收入</td><td>销项发票不含税合计</td><td class="num">120,000.00</td><td>主营业务收入</td><td class="num">120,000.00</td><td class="num">0.00</td></tr>
+    <tr><td>② 销项税额</td><td>销项发票税额合计</td><td class="num">1,200.00</td><td>应交税费—应交增值税</td><td class="num">1,200.00</td><td class="num">0.00</td></tr>
+    <tr><td>③ 银行存款</td><td>银行流水期末余额</td><td class="num">279,520.00</td><td>账面银行存款</td><td class="num">279,520.00</td><td class="num">0.00</td></tr>
+    <tr><td>④ 工资</td><td>工资表应发合计</td><td class="num">18,000.00</td><td>应付职工薪酬—工资（计提）</td><td class="num">18,000.00</td><td class="num">0.00</td></tr>
+    <tr><td>⑤ 增值税</td><td>申报表应纳税额</td><td class="num">1,200.00</td><td>账面应交税费—未交增值税</td><td class="num">1,200.00</td><td class="num">0.00</td></tr>
+  </table>
+
+  <div class="callout ok">
+    <b>三个勾稽，做完自己验一遍：</b><br>
+    1. 试算平衡：科目余额表 借方合计 398,920 = 贷方合计 398,920；<br>
+    2. 资产负债表平衡：资产 398,320 = 负债 78,172 + 所有者权益 320,148；<br>
+    3. 利润与权益：净利润 25,348 = 未分配利润增加额（120,148 − 94,800）。
+  </div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s9" class="answer">
+  <h2>09 自评打分</h2>
+  <p class="mask-note">答案已隐藏（练习模式）。</p>
+  <p>每张凭证 5 分：<strong>科目正确 2 分 + 金额正确 2 分 + 借贷方向 / 明细正确 1 分</strong>；三张成果表各 5 分（试算表、利润表、资产负债表）；申报表三问 5 分。合计 100 分。</p>
+  <table>
+    <tr><th>凭证号</th><th>科目 (2)</th><th>金额 (2)</th><th>方向/明细 (1)</th><th class="num">得分</th><th>主要错因</th></tr>
+    <tr><td>记-001</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-002</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-003</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-004</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-005</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-006</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-007</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-008</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-009</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-010</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-011</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-012</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-013</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-014</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-015</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-016</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr><td>记-017</td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+    <tr class="sum"><td colspan="4">凭证小计（满分 85）</td><td class="num"></td><td></td></tr>
+    <tr><td colspan="2">试算表 / 利润表 / 资产负债表</td><td colspan="2">各 5 分，满分 15</td><td class="num"></td><td></td></tr>
+    <tr class="grand"><td colspan="4">总分（满分 100）</td><td class="num"></td><td></td></tr>
+  </table>
+  <div class="score-bands">
+    <span class="band">≥ 90：可以开始接第一户（仍需人复核）</span>
+    <span class="band">75–89：重做错题，重点看第 10 节</span>
+    <span class="band">&lt; 75：回到第 6 节，逐张重抄一遍</span>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2>10 常见错误 Top 12</h2>
+  <table>
+    <tr><th>#</th><th>错误</th><th>正确做法</th></tr>
+    <tr><td>1</td><td>把进项发票的 6,500 税额单独拆出来抵扣</td><td>小规模不能抵扣，56,500 全额进成本</td></tr>
+    <tr><td>2</td><td>收到 60,600 全记「主营业务收入」</td><td>拆出 600 记「应交税费—应交增值税」</td></tr>
+    <tr><td>3</td><td>按 3% 算增值税（1,800）或按 0 算（以为免税）</td><td>月销 12 万 &gt; 10 万，按 1% 交 1,200</td></tr>
+    <tr><td>4</td><td>附加税忘了减半，或只算城建税</td><td>城建 42 + 教育 18 + 地方教育 12 = 72</td></tr>
+    <tr><td>5</td><td>把「发放工资」当成本月费用</td><td>11-05 发的是 10 月计提的；本月费用看 11-30 的计提</td></tr>
+    <tr><td>6</td><td>只计提工资，忘了单位社保 2,400</td><td>单位社保也是人工成本，要提</td></tr>
+    <tr><td>7</td><td>折旧按 7,200 一次性进费用</td><td>月折旧 200，累计折旧单独挂</td></tr>
+    <tr><td>8</td><td>结转成本用 600 或 565</td><td>加权平均 582.50 × 120 件 = 69,900</td></tr>
+    <tr><td>9</td><td>结转损益时漏掉「税金及附加」「财务费用」</td><td>结转 94,652，五项都要转</td></tr>
+    <tr><td>10</td><td>银行手续费记入管理费用</td><td>属于财务费用</td></tr>
+    <tr><td>11</td><td>收到前欠货款时又确认一次收入</td><td>只冲应收账款，和收入无关</td></tr>
+    <tr><td>12</td><td>11 月就把增值税缴款分录做了</td><td>11 月只做「转出未交增值税」，12 月才缴</td></tr>
+  </table>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <h2>11 进阶练习（选做，共 4 题）</h2>
+
+  <div class="qa">
+    <div class="q">Q1（红字发票）11-25 知味餐饮因质量问题退回 11-10 销售的甲商品 10 件，公司开具红字发票并退款 10,100 元（不含税 −10,000，税额 −100）。请写出分录（含成本冲回）。</div>
+    <div class="a answer">
+      <p><b>冲收入与税：</b>借 主营业务收入 10,000（红字）；借 应交税费—应交增值税 100（红字）；贷 银行存款 10,100。</p>
+      <p><b>冲成本：</b>借 库存商品—甲商品 5,825；贷 主营业务成本 5,825（10 件 × 582.50）。</p>
+      <p class="small">要点：退货要同时冲「收入 + 税额 + 成本」三件事，只冲收入会把毛利算错。数电票需先开红字信息确认单。</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">Q2（季末所得税）假设公司 2026 年全年利润总额 200,000 元，无纳税调整，属小型微利企业。全年应纳企业所得税多少？写出 12 月计提分录。</div>
+    <div class="a answer">
+      <p>应纳税所得额 200,000 ≤ 300 万 → 减按 25% 计入：200,000 × 25% = 50,000；按 20% 税率：50,000 × 20% = <b>10,000 元</b>（实际税负 5%）。</p>
+      <p>分录：借 所得税费用 10,000；贷 应交税费—应交企业所得税 10,000。</p>
+      <p class="small">注意：这是「按年」的算法，季度预缴时按累计利润计算、减去已预缴部分。实操按季申报表口径。</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">Q3（免税临界点）若本月不含税销售额只有 90,000 元（含税 90,900），增值税怎么处理？</div>
+    <div class="a answer">
+      <p>90,000 ≤ 100,000（月销售额 10 万元），<b>免征增值税</b>。申报表填第 10 栏「小微企业免税销售额」90,000，应纳税额 0，附加税 0。</p>
+      <p>账务：确认收入时仍按 1% 计出 900 元（借 银行存款 90,900；贷 主营业务收入 90,000、应交税费—应交增值税 900）；月末将免税额转入营业外收入（借 应交税费—应交增值税 900；贷 营业外收入 900）。<span class="small">（小企业会计准则常见处理，具体以主管税务机关口径为准。）</span></p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">Q4（专票）如果本月供应商给公司开的是增值税专用发票，能抵扣吗？</div>
+    <div class="a answer">
+      <p><b>不能。</b>小规模纳税人采用简易计税，进项税额一律不得抵扣，专票也要按价税合计计入成本或费用。只有登记为一般纳税人（或申请成为一般纳税人）后，取得合规专票才能抵扣。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <h2>12 三天训练日程（照着打勾）</h2>
+  <table>
+    <tr><th>天</th><th>任务</th><th>时长</th><th>完成</th></tr>
+    <tr><td>D1 上午</td><td>读第 1–2 节：记住「小规模不能抵进项」「价税分离」两条</td><td>30 分钟</td><td>☐</td></tr>
+    <tr><td>D1 上午</td><td>读第 3–4 节，遮住答案，手写记-001 到 记-009</td><td>60 分钟</td><td>☐</td></tr>
+    <tr><td>D1 下午</td><td>对第 6 节答案，改错，记录错因</td><td>30 分钟</td><td>☐</td></tr>
+    <tr><td>D2 上午</td><td>写月末 8 张：记-010 到 记-017</td><td>60 分钟</td><td>☐</td></tr>
+    <tr><td>D2 下午</td><td>对答案，做第 9 节打分</td><td>30 分钟</td><td>☐</td></tr>
+    <tr><td>D3 上午</td><td>自己出三张表：科目余额表、利润表、资产负债表，和第 8 节核对</td><td>60 分钟</td><td>☐</td></tr>
+    <tr><td>D3 下午</td><td>填增值税申报表三个数，做三方核对表</td><td>40 分钟</td><td>☐</td></tr>
+    <tr><td>D3 傍晚</td><td>挑 3 个还不明白的地方，写进「问顾问清单」</td><td>20 分钟</td><td>☐</td></tr>
+  </table>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <h2>13 术语小词典</h2>
+  <table>
+    <tr><th>术语</th><th>白话解释</th></tr>
+    <tr><td>借贷记账法</td><td>每笔业务至少记两个方向：一个「借」一个「贷」，金额必须相等。资产、费用增加记借；负债、收入、权益增加记贷。</td></tr>
+    <tr><td>权责发生制</td><td>不看钱有没有收付，看「事」发生在哪个月。11 月的工资 12 月发，也算 11 月的费用。</td></tr>
+    <tr><td>价税分离</td><td>收到的钱里有一部分是替税局收的增值税，不算你的收入。60,600 = 60,000 收入 + 600 税。</td></tr>
+    <tr><td>征收率</td><td>小规模纳税人用的简化税率，不是一般纳税人的「税率」。本例 1%。</td></tr>
+    <tr><td>应交增值税 / 未交增值税</td><td>前者是当月算出来的销项税；月末转到「未交增值税」，次月交钱时再冲它。</td></tr>
+    <tr><td>结转</td><td>把某个账户的余额转到另一个账户，让它归零。结转成本、结转损益都是这个意思。</td></tr>
+    <tr><td>红字发票（红冲）</td><td>发生退货或开错票时，用负数发票把原来那张冲掉。</td></tr>
+    <tr><td>数电票</td><td>全面数字化的电子发票，20 位发票号码，没有纸质版。</td></tr>
+    <tr><td>普通发票 vs 专用发票</td><td>专票才能抵扣进项（一般纳税人）。小规模纳税人拿了专票也抵不了。</td></tr>
+    <tr><td>六税两费减半</td><td>资源税、城建税、房产税、城镇土地使用税、印花税、耕地占用税 + 教育费附加、地方教育附加，对小微减半征收。</td></tr>
+    <tr><td>小型微利企业</td><td>所得税优惠对象：年应纳税所得额 ≤300 万、从业人数 ≤300、资产总额 ≤5000 万，实际税负 5%。</td></tr>
+    <tr><td>加权平均法</td><td>把期初和本月购入的存货总金额除以总数量，得到一个平均单价，用它算销售成本。</td></tr>
+    <tr><td>试算平衡</td><td>所有科目的借方余额合计 = 贷方余额合计。不平就是记错了。</td></tr>
+    <tr><td>勾稽关系</td><td>不同报表、不同数据之间能互相印证的关系，如「净利润 = 未分配利润的增加额」。</td></tr>
+    <tr><td>三方核对</td><td>发票 / 银行 / 账 三边数据对一遍，看有没有对不上的。</td></tr>
+    <tr><td>三方核对表</td><td>把上面那个动作做成一张表，逐项列差异。</td></tr>
+  </table>
+</section>
+
+<footer>
+  本练习包为虚构教学案例：公司名称、税号、银行账号、发票号码、金额均为虚构，仅用于练习。<br>
+  税收政策以现行有效文件为准（本例引用财政部 税务总局公告 2023 年第 12 号、第 19 号），实际执行请以当地税务机关口径为准。
+</footer>
+
+</div>
+<script>
+function toggleAns(btn){
+  var hidden = document.body.classList.toggle('hide-answers');
+  btn.textContent = hidden ? '显示答案' : '遮住答案（练习模式）';
+}
+</script>
+</body>
+</html>

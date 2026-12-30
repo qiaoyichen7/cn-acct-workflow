@@ -1,0 +1,29 @@
+{
+  "cmd": "sample",
+  "vouchers": 12,
+  "total_amount": 223700.0,
+  "high_value": 50000.0,
+  "seed": 20261230,
+  "mandatory": 2,
+  "random": 3,
+  "selected": 5,
+  "coverage_pct": 75.1,
+  "checks": [
+    {
+      "name": "必抽凭证全部入选",
+      "ok": true,
+      "detail": "必抽 2 张"
+    },
+    {
+      "name": "抽中凭证无重复",
+      "ok": true,
+      "detail": "5 张"
+    },
+    {
+      "name": "抽中数不超过计划数（必抽超限时以必抽为准）",
+      "ok": true,
+      "detail": "计划 5 / 实抽 5"
+    }
+  ],
+  "errors": []
+}

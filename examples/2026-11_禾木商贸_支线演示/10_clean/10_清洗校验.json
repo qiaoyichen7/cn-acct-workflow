@@ -1,0 +1,46 @@
+{
+  "cmd": "clean",
+  "file": "practice-2026-11\\03_票据清单.csv",
+  "rows_in": 6,
+  "rows_ok": 6,
+  "rows_abnormal": 0,
+  "sample": false,
+  "issue_counts": {},
+  "totals": [
+    {
+      "column": "金额",
+      "input": 173795.19,
+      "standard": 173795.19,
+      "abnormal": 0.0,
+      "diff": 0.0
+    },
+    {
+      "column": "税额",
+      "input": 7964.81,
+      "standard": 7964.81,
+      "abnormal": 0.0,
+      "diff": 0.0
+    },
+    {
+      "column": "价税合计",
+      "input": 181760.0,
+      "standard": 181760.0,
+      "abnormal": 0.0,
+      "diff": 0.0
+    }
+  ],
+  "columns": {
+    "date": [
+      "开票日期"
+    ],
+    "money": [
+      "金额",
+      "税额",
+      "价税合计"
+    ],
+    "key": "发票号码",
+    "required": []
+  },
+  "maps": {},
+  "issues": []
+}

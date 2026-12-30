@@ -1,0 +1,31 @@
+{
+  "cmd": "taxburden",
+  "period": "2026-11",
+  "revenue": 120000.0,
+  "profit_total": 25348.0,
+  "vat": 1200.0,
+  "surcharge": 72.0,
+  "cit": 0.0,
+  "vat_burden": 1.0,
+  "cit_burden": 0.0,
+  "composite_burden": 1.06,
+  "checks": [
+    {
+      "name": "增值税税负率复算一致",
+      "ok": true,
+      "detail": "1.0"
+    },
+    {
+      "name": "综合税负率复算一致",
+      "ok": true,
+      "detail": "1.06"
+    },
+    {
+      "name": "三项税负指标均已列出",
+      "ok": true,
+      "detail": "3 项"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

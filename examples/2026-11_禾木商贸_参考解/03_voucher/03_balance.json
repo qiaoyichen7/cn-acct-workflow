@@ -1,0 +1,149 @@
+{
+  "cmd": "balance",
+  "file": "runs\\2026-11_禾木商贸_参考解\\03_voucher\\03_凭证草稿.csv",
+  "vouchers": 17,
+  "lines": 45,
+  "total_debit": 575204.0,
+  "total_credit": 575204.0,
+  "errors": [],
+  "warnings": [],
+  "detail": [
+    {
+      "voucher": "记-001",
+      "date": "2026-11-03",
+      "debit": 45000.0,
+      "credit": 45000.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-002",
+      "date": "2026-11-04",
+      "debit": 30000.0,
+      "credit": 30000.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-003",
+      "date": "2026-11-05",
+      "debit": 12000.0,
+      "credit": 12000.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-004",
+      "date": "2026-11-06",
+      "debit": 56500.0,
+      "credit": 56500.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-005",
+      "date": "2026-11-08",
+      "debit": 3000.0,
+      "credit": 3000.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-006",
+      "date": "2026-11-08",
+      "debit": 1060.0,
+      "credit": 1060.0,
+      "balanced": true,
+      "lines": 3
+    },
+    {
+      "voucher": "记-007",
+      "date": "2026-11-10",
+      "debit": 60600.0,
+      "credit": 60600.0,
+      "balanced": true,
+      "lines": 3
+    },
+    {
+      "voucher": "记-008",
+      "date": "2026-11-12",
+      "debit": 20.0,
+      "credit": 20.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-009",
+      "date": "2026-11-18",
+      "debit": 60600.0,
+      "credit": 60600.0,
+      "balanced": true,
+      "lines": 3
+    },
+    {
+      "voucher": "记-010",
+      "date": "2026-11-30",
+      "debit": 18000.0,
+      "credit": 18000.0,
+      "balanced": true,
+      "lines": 3
+    },
+    {
+      "voucher": "记-011",
+      "date": "2026-11-30",
+      "debit": 2400.0,
+      "credit": 2400.0,
+      "balanced": true,
+      "lines": 3
+    },
+    {
+      "voucher": "记-012",
+      "date": "2026-11-30",
+      "debit": 200.0,
+      "credit": 200.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-013",
+      "date": "2026-11-30",
+      "debit": 69900.0,
+      "credit": 69900.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-014",
+      "date": "2026-11-30",
+      "debit": 72.0,
+      "credit": 72.0,
+      "balanced": true,
+      "lines": 4
+    },
+    {
+      "voucher": "记-015",
+      "date": "2026-11-30",
+      "debit": 1200.0,
+      "credit": 1200.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-016",
+      "date": "2026-11-30",
+      "debit": 120000.0,
+      "credit": 120000.0,
+      "balanced": true,
+      "lines": 2
+    },
+    {
+      "voucher": "记-017",
+      "date": "2026-11-30",
+      "debit": 94652.0,
+      "credit": 94652.0,
+      "balanced": true,
+      "lines": 6
+    }
+  ],
+  "ok": true
+}

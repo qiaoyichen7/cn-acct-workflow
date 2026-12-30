@@ -1,0 +1,12 @@
+{
+  "client": "杭州禾木商贸有限公司",
+  "alias": "禾木商贸",
+  "period": "2026-11",
+  "entity": "small",
+  "industry": "商贸零售",
+  "tax_cycle": "monthly",
+  "special_invoice": false,
+  "chart_of_accounts": "小企业会计准则",
+  "policy_asof": "2026-12-30",
+  "signer": "待指定（须有会计师职称或 3 年以上经验）"
+}

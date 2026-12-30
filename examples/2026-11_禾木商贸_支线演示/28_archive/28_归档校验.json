@@ -1,0 +1,48 @@
+{
+  "cmd": "archive",
+  "period": "2026-11",
+  "files": 8,
+  "vouchers": 4,
+  "linked": 6,
+  "duplicates": 1,
+  "unlinked": 1,
+  "pending": 0,
+  "missing_attachment_vouchers": 2,
+  "issue_counts": {
+    "缺失附件": 2,
+    "无任何附件凭证": 1
+  },
+  "checks": [
+    {
+      "name": "文件数 = 可关联 + 重复 + 无法关联 + 待确认",
+      "ok": true,
+      "detail": "6+1+1+0 = 8"
+    },
+    {
+      "name": "原始附件未被移动/删除（只读扫描）",
+      "ok": true,
+      "detail": "扫描 8 个，仍存在 8 个"
+    },
+    {
+      "name": "可关联文件均带凭证号",
+      "ok": true,
+      "detail": "可关联 6 个"
+    }
+  ],
+  "errors": [],
+  "issues": [
+    [
+      "记-003",
+      "缺失附件",
+      "高",
+      "要求 发票、回单、合同，已有 发票、合同，缺 回单"
+    ],
+    [
+      "记-004",
+      "缺失附件",
+      "高",
+      "要求 发票、回单，已有 无，缺 发票、回单"
+    ]
+  ],
+  "applied": false
+}
